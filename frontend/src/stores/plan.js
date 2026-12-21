@@ -390,7 +390,7 @@ const bestPosition = (job, technician) =>
 		{ get: true }
 	);
 
-const BLOCK_TEXT = {
+export const BLOCK_TEXT = {
 	SKILL_MISMATCH: "the technician does not have the skills",
 	VEHICLE_TYPE_MISMATCH: "the vehicle type does not match",
 	WINDOW_VIOLATION: "the time window would be missed",

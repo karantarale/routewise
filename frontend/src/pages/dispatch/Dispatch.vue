@@ -1,5 +1,5 @@
 <script setup>
-import { Dialog, toast } from "frappe-ui";
+import { Button, Dialog, Switch, TabButtons, Tooltip, toast } from "frappe-ui";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { call } from "@/lib/api";
 import { boot } from "@/lib/boot";
@@ -9,7 +9,6 @@ import { usePlan } from "@/stores/plan";
 import ComparePlans from "@/components/ComparePlans.vue";
 import DayStrip from "@/components/DayStrip.vue";
 import DispatchToolbar from "@/components/DispatchToolbar.vue";
-import Icon from "@/components/Icon.vue";
 import JobCard from "@/components/JobCard.vue";
 import KpiBar from "@/components/KpiBar.vue";
 import NotPlannedPanel from "@/components/NotPlannedPanel.vue";
@@ -194,18 +193,32 @@ watch(
 	}
 );
 const tabs = computed(() => [
-	{ id: "map", label: "Map" },
-	{ id: "techs", label: "Technicians", n: state.technicians.length },
-	{ id: "np", label: "Not planned", n: notPlanned.value.length },
-	...(hasRoutes.value ? [{ id: "timeline", label: "Timeline" }] : []),
+	{ value: "map", label: "Map" },
+	{ value: "techs", label: "Technicians" },
+	{ value: "np", label: `Not planned ${notPlanned.value.length}` },
+	...(hasRoutes.value ? [{ value: "timeline", label: "Timeline" }] : []),
 ]);
 
-const scrubOn = computed(() => state.scrubSec != null);
-const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"));
+const scrubOn = computed({
+	get: () => state.scrubSec != null,
+	set: (on) => (state.scrubSec = on ? toSec("10:00") : null),
+});
+const openNewJob = () => window.open(`/desk/service-job/new?job_date=${state.date}`, "_blank");
+const SHORTCUTS = [
+	["←  →", "Previous or next day"],
+	["/", "Search jobs"],
+	["P", "Plan the day"],
+	["R", "Re-plan, keep locked jobs"],
+	["F", "Full map"],
+	["Ctrl Z", "Undo"],
+	["Ctrl Shift Z", "Redo"],
+	["Shift drag", "Select jobs on the map"],
+	["Esc", "Clear focus and selection"],
+];
 </script>
 
 <template>
-	<div class="flex h-full min-h-0 flex-col bg-rw-page">
+	<div class="flex h-full min-h-0 flex-col">
 		<template v-if="!fullMap">
 			<DispatchToolbar
 				v-model:query="query"
@@ -260,68 +273,59 @@ const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"
 			/>
 			<div
 				v-if="narrow"
-				class="flex gap-1 overflow-x-auto border-b border-rw-border bg-rw-surface px-2 py-1"
-				role="tablist"
+				class="shrink-0 overflow-x-auto border-b border-outline-gray-1 p-2"
 				aria-label="Dispatch panes"
 			>
-				<button
-					v-for="t in tabs"
-					:key="t.id"
-					role="tab"
-					:aria-selected="tab === t.id"
-					class="shrink-0 rounded-3 px-3 py-1.5 text-sm"
-					:class="
-						tab === t.id
-							? 'bg-rw-surface-3 font-semibold text-rw-ink'
-							: 'text-rw-ink-2 hover:bg-rw-surface-2'
-					"
-					@click="tab = t.id"
-				>
-					{{ t.label
-					}}<span v-if="t.n != null" class="ml-1.5 text-rw-ink-3">{{ t.n }}</span>
-				</button>
+				<TabButtons v-model="tab" :options="tabs" />
 			</div>
 		</template>
 
 		<div
 			v-if="state.error && !state.plan"
-			class="m-auto max-w-md rounded-7 border border-rw-border bg-rw-surface p-8 text-center"
+			class="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center"
 			role="alert"
 		>
-			<Icon name="alert" :size="28" class="mx-auto mb-3 text-rw-red-ink" />
-			<h2 class="text-lg font-semibold text-rw-ink">The board could not be loaded</h2>
-			<p class="mt-1 text-sm text-rw-ink-2">{{ state.error }}</p>
-			<button
-				class="mt-4 rounded-3 bg-rw-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
-				:disabled="state.loading"
+			<div class="rounded-full bg-surface-red-2 p-3 text-ink-red-5">
+				<span class="lucide-triangle-alert size-6" aria-hidden="true" />
+			</div>
+			<p class="text-base-medium text-ink-gray-8">The board could not be loaded</p>
+			<p class="max-w-md text-p-sm text-ink-gray-5">{{ state.error }}</p>
+			<Button
+				label="Retry"
+				icon-left="lucide-refresh-cw"
+				class="mt-2"
+				:loading="state.loading"
 				@click="state.depots.length ? store.openDay() : store.init()"
-			>
-				Retry
-			</button>
+			/>
 		</div>
 
 		<div
 			v-else-if="!state.depots.length && !state.loading"
-			class="m-auto max-w-md rounded-7 border border-rw-border bg-rw-surface p-8 text-center"
+			class="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center"
 		>
-			<Icon name="pin" :size="28" class="mx-auto mb-3 text-rw-accent-text" />
-			<h2 class="text-lg font-semibold text-rw-ink">Set up your first depot</h2>
-			<p class="mt-1 text-sm text-rw-ink-2">
+			<div class="rounded-full bg-surface-gray-2 p-3 text-ink-gray-5">
+				<span class="lucide-warehouse size-6" aria-hidden="true" />
+			</div>
+			<p class="text-base-medium text-ink-gray-8">Set up your first depot</p>
+			<p class="max-w-sm text-p-sm text-ink-gray-5">
 				Technicians start and end their day at a depot. The guided setup takes about 15
 				minutes.
 			</p>
-			<router-link
-				to="/setup"
-				class="mt-4 inline-block rounded-3 bg-rw-accent px-4 py-2 text-sm font-medium text-white"
-				>Open guided setup</router-link
-			>
+			<Button
+				variant="solid"
+				theme="gray"
+				icon-left="lucide-list-checks"
+				label="Open guided setup"
+				class="mt-2"
+				@click="$router.push('/setup')"
+			/>
 		</div>
 
 		<div v-else class="flex min-h-0 flex-1">
 			<aside
 				v-if="!fullMap && (narrow ? tab === 'techs' : true)"
-				class="shrink-0 overflow-hidden border-r border-rw-border bg-rw-page"
-				:class="narrow ? 'w-full' : 'w-[300px] xl:w-[344px]'"
+				class="shrink-0 overflow-hidden border-outline-gray-1"
+				:class="narrow ? 'w-full' : 'w-[19rem] border-r xl:w-[21rem]'"
 			>
 				<TechnicianRail
 					:technicians="state.technicians"
@@ -342,7 +346,7 @@ const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"
 
 			<div
 				v-show="!narrow || tab === 'map' || fullMap"
-				class="relative isolate min-w-0 flex-1"
+				class="relative isolate min-w-0 flex-1 bg-surface-gray-1"
 			>
 				<RouteMap
 					ref="mapRef"
@@ -379,30 +383,33 @@ const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"
 
 				<div
 					v-if="empty"
-					class="absolute left-1/2 top-16 z-10 w-max max-w-[calc(100%-1.5rem)] sm:top-4 -translate-x-1/2 glass rounded-6 px-5 py-3 text-center text-sm text-rw-ink"
+					class="glass absolute left-1/2 top-1/2 z-10 w-[22rem] max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-6 p-5 text-center"
 				>
-					No jobs for this day.
-					<a
-						:href="`/desk/service-job/new?job_date=${state.date}`"
-						target="_blank"
-						class="font-medium text-rw-accent-text underline"
-						>Add a job</a
-					>
+					<div class="mx-auto w-fit rounded-full bg-surface-gray-2 p-3 text-ink-gray-5">
+						<span class="lucide-inbox size-6" aria-hidden="true" />
+					</div>
+					<p class="mt-3 text-base-medium text-ink-gray-8">No jobs for this day</p>
+					<p class="mt-1 text-p-sm text-ink-gray-5">
+						Jobs also come from each item line of a submitted Sales Order.
+					</p>
+					<Button
+						variant="solid"
+						theme="gray"
+						icon-left="lucide-plus"
+						label="Add a job"
+						class="mt-4"
+						@click="openNewJob"
+					/>
 				</div>
 
 				<div
 					v-if="hasRoutes && !(narrow && open)"
-					class="absolute left-3 top-3 z-10 flex items-center gap-2 glass rounded-full px-3 py-1.5 text-sm text-rw-ink"
+					class="glass absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full py-1 pl-1.5 pr-3"
 				>
-					<button
-						class="flex items-center gap-1.5 font-medium"
-						:aria-pressed="scrubOn"
-						@click="toggleScrub"
-					>
-						<Icon name="clock" :size="14" />{{
-							scrubOn ? fmtTime(state.scrubSec) : "Where is everyone?"
-						}}
-					</button>
+					<Switch v-model="scrubOn" aria-label="Show where everyone is at a time" />
+					<span class="text-sm tabular-nums text-ink-gray-7">{{
+						scrubOn ? fmtTime(state.scrubSec) : "Where is everyone?"
+					}}</span>
 					<input
 						v-if="scrubOn"
 						v-model.number="state.scrubSec"
@@ -410,49 +417,50 @@ const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"
 						min="21600"
 						max="75600"
 						step="300"
-						class="w-36"
+						class="w-32 accent-current text-ink-gray-7"
 						aria-label="Time of day"
 					/>
 				</div>
 
-				<div
-					v-if="!socketState.connected"
-					class="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 glass rounded-full px-3 py-1 text-xs text-rw-ink-2"
-					role="status"
-				>
-					<span class="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />Live
-					updates paused
+				<div class="glass absolute right-3 top-3 z-10 flex gap-0.5 rounded-4 p-0.5">
+					<Tooltip v-if="!fullMap" text="Fit all routes">
+						<Button
+							variant="ghost"
+							icon="lucide-scan"
+							aria-label="Fit all routes"
+							@click="mapRef?.fit()"
+						/>
+					</Tooltip>
+					<Tooltip :text="fullMap ? 'Exit full map (F)' : 'Full map (F)'">
+						<Button
+							variant="ghost"
+							:icon="fullMap ? 'lucide-minimize-2' : 'lucide-maximize-2'"
+							:aria-label="fullMap ? 'Exit full map' : 'Full map'"
+							@click="fullMap = !fullMap"
+						/>
+					</Tooltip>
 				</div>
 
-				<div class="absolute right-3 top-3 z-10 flex gap-1.5">
-					<button
-						class="glass grid h-9 w-9 place-items-center rounded-3 text-rw-ink"
-						:aria-label="fullMap ? 'Exit full map' : 'Full map'"
-						title="Full map (F)"
-						@click="fullMap = !fullMap"
-					>
-						<Icon name="expand" />
-					</button>
-					<button
-						v-if="!fullMap"
-						class="glass grid h-9 w-9 place-items-center rounded-3 text-rw-ink"
-						aria-label="Fit all routes"
-						title="Fit all routes"
-						@click="mapRef?.fit()"
-					>
-						<Icon name="route" />
-					</button>
+				<div
+					v-if="!socketState.connected"
+					class="glass absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs text-ink-gray-7"
+					role="status"
+				>
+					<span
+						class="size-1.5 rounded-full bg-surface-amber-7"
+						aria-hidden="true"
+					/>Live updates paused
 				</div>
 
 				<Transition name="fade">
 					<div
 						v-if="snack"
-						class="absolute bottom-14 left-1/2 z-20 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-3 glass-dark rounded-full px-4 py-2 text-sm"
+						class="glass-dark absolute bottom-14 left-1/2 z-20 flex max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-3 rounded-full py-1.5 pl-4 pr-1.5 text-sm"
 						role="status"
 					>
 						<span class="min-w-0 truncate">{{ snack.text }}</span>
 						<button
-							class="shrink-0 font-semibold text-rw-inverse-link hover:underline"
+							class="shrink-0 rounded-full px-2.5 py-1 font-medium hover:bg-white/15"
 							@click="
 								undo();
 								snack = null;
@@ -466,14 +474,15 @@ const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"
 
 			<aside
 				v-if="!fullMap && (narrow ? tab === 'np' : true)"
-				class="shrink-0 overflow-hidden border-l border-rw-border bg-rw-page"
-				:class="narrow ? 'w-full' : 'w-[300px] xl:w-[344px]'"
+				class="shrink-0 overflow-hidden border-outline-gray-1"
+				:class="narrow ? 'w-full' : 'w-[19rem] border-l xl:w-[21rem]'"
 			>
 				<NotPlannedPanel
 					:items="notPlanned"
 					:jobs="jobIndex"
 					:colors="colors"
 					:readonly="readonly"
+					:open-job="state.openJob"
 					@open-job="(j) => (state.openJob = j)"
 					@put="put"
 					@drop="drop"
@@ -484,46 +493,44 @@ const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"
 
 		<section
 			v-if="!fullMap && hasRoutes && (narrow ? tab === 'timeline' : showTimeline)"
-			class="flex shrink-0 flex-col border-t border-rw-border bg-rw-surface"
+			class="flex shrink-0 flex-col border-t border-outline-gray-1"
 			:class="
 				narrow
 					? 'min-h-0 flex-1'
 					: tallTimeline
 					? 'h-[58vh]'
-					: 'h-[clamp(200px,32vh,320px)]'
+					: 'h-[clamp(220px,32vh,320px)]'
 			"
 			aria-label="Timeline"
 		>
 			<header
 				v-if="!narrow"
-				class="flex h-8 shrink-0 items-center gap-3 border-b border-rw-border px-3 text-xs text-rw-ink-3"
+				class="flex h-10 shrink-0 items-center gap-4 px-4 text-xs text-ink-gray-5"
 			>
-				<span class="font-semibold text-rw-ink-2">Timeline</span>
+				<span class="text-base-medium text-ink-gray-8">Timeline</span>
 				<span class="flex items-center gap-1.5"
-					><i
-						class="inline-block h-2.5 w-4 rounded-1 bg-rw-surface-2 ring-1 ring-rw-border"
-					/>Working hours</span
+					><i class="inline-block h-2 w-3.5 rounded-sm bg-surface-gray-3" />Working
+					hours</span
 				>
 				<span class="flex items-center gap-1.5"
-					><i
-						class="inline-block h-2.5 w-4 rounded-1 bg-rw-red-soft ring-1 ring-rw-border"
-					/>Overtime</span
+					><i class="inline-block h-2 w-3.5 rounded-sm bg-surface-red-3" />Overtime</span
 				>
 				<span v-if="state.traffic.length" class="flex items-center gap-1.5"
-					><i
-						class="inline-block h-2.5 w-4 rounded-1 bg-rw-amber-soft ring-1 ring-rw-border"
-					/>Rush hour</span
+					><i class="inline-block h-2 w-3.5 rounded-sm bg-surface-amber-2" />Rush
+					hour</span
 				>
-				<button
-					class="ml-auto grid h-6 w-6 place-items-center rounded-1 hover:bg-rw-surface-2"
-					:aria-label="
-						tallTimeline ? 'Make the timeline smaller' : 'Make the timeline taller'
-					"
-					:title="tallTimeline ? 'Smaller' : 'Taller'"
-					@click="tallTimeline = !tallTimeline"
-				>
-					<Icon :name="tallTimeline ? 'chevron-down' : 'chevron-up'" :size="14" />
-				</button>
+				<Tooltip :text="tallTimeline ? 'Smaller' : 'Taller'">
+					<Button
+						variant="ghost"
+						size="sm"
+						class="ml-auto"
+						:icon="tallTimeline ? 'lucide-chevron-down' : 'lucide-chevron-up'"
+						:aria-label="
+							tallTimeline ? 'Make the timeline smaller' : 'Make the timeline taller'
+						"
+						@click="tallTimeline = !tallTimeline"
+					/>
+				</Tooltip>
 			</header>
 			<div class="min-h-0 flex-1">
 				<Timeline
@@ -551,48 +558,30 @@ const toggleScrub = () => (state.scrubSec = scrubOn.value ? null : toSec("10:00"
 			@again="store.startCompare"
 			@close="store.compare.open = false"
 		/>
-		<Dialog v-model="showKeys" title="Keyboard shortcuts" size="sm">
-			<template #default>
-				<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm text-rw-ink">
-					<template
-						v-for="[k, d] in [
-							['← →', 'Previous / next day'],
-							['/', 'Search jobs'],
-							['P', 'Plan the day'],
-							['R', 'Re-plan (keeps locked jobs)'],
-							['F', 'Full map'],
-							['Ctrl+Z', 'Undo'],
-							['Ctrl+Shift+Z', 'Redo'],
-							['Shift + drag', 'Select jobs on the map'],
-							['Esc', 'Clear focus and selection'],
-						]"
-						:key="k"
-					>
-						<dt>
-							<kbd
-								class="rounded-1 border border-rw-border px-1.5 py-0.5 font-mono text-xs"
-								>{{ k }}</kbd
-							>
-						</dt>
-						<dd>{{ d }}</dd>
-					</template>
-				</dl>
-			</template>
+		<Dialog v-model:open="showKeys" title="Keyboard shortcuts" size="sm">
+			<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-base">
+				<template v-for="[k, d] in SHORTCUTS" :key="k">
+					<dt>
+						<kbd
+							class="rounded-1 bg-surface-gray-2 px-1.5 py-0.5 font-mono text-xs text-ink-gray-7"
+							>{{ k }}</kbd
+						>
+					</dt>
+					<dd class="text-ink-gray-7">{{ d }}</dd>
+				</template>
+			</dl>
 		</Dialog>
 		<Dialog
-			:model-value="!!forceOffer"
+			:open="!!forceOffer"
 			title="This breaks a rule"
 			size="sm"
-			:actions="[{ label: 'Do it anyway', variant: 'solid', theme: 'red', onClick: force }]"
-			@update:model-value="forceOffer = null"
-		>
-			<template #default>
-				<p class="text-sm text-rw-ink-2">
-					The move is not allowed as planned. As a manager you can override it. The
-					override is logged on the plan.
-				</p>
-			</template>
-		</Dialog>
+			message="The move is not allowed as planned. As a manager you can override it. The override is logged on the plan."
+			:actions="[
+				{ label: 'Do it anyway', variant: 'solid', theme: 'red', onClick: force },
+				{ label: 'Cancel', onClick: ({ close }) => close() },
+			]"
+			@update:open="(v) => !v && (forceOffer = null)"
+		/>
 	</div>
 </template>
 

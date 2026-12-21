@@ -17,25 +17,30 @@ const nav = inject("nav");
 
 <template>
 	<div class="min-w-0">
-		<h2 class="text-2xl font-semibold tracking-tight">{{ title }}</h2>
-		<p v-if="intro" class="mt-1 text-sm text-rw-ink-2">{{ intro }}</p>
+		<h1 class="text-xl-semibold text-ink-gray-9">{{ title }}</h1>
+		<p v-if="intro" class="mt-1.5 text-p-base text-ink-gray-6">{{ intro }}</p>
 		<div class="mt-6 space-y-5"><slot /></div>
-		<div class="mt-8 flex items-center justify-between border-t border-rw-border pt-4">
-			<Button v-if="!hideBack && nav.index.value > 0" variant="ghost" @click="nav.back()"
-				>Back</Button
-			>
+		<div class="mt-8 flex items-center justify-between border-t border-outline-gray-1 pt-4">
+			<Button
+				v-if="!hideBack && nav.index.value > 0"
+				variant="ghost"
+				icon-left="lucide-arrow-left"
+				label="Back"
+				@click="nav.back()"
+			/>
 			<span v-else />
 			<div class="flex gap-2">
 				<slot name="actions" />
 				<Button
 					v-if="!hideNext"
 					variant="solid"
-					class="rw-primary"
+					theme="gray"
+					:label="nextLabel"
+					icon-right="lucide-arrow-right"
 					:loading="busy"
 					:disabled="nextDisabled"
 					@click="emit('next')"
-					>{{ nextLabel }}</Button
-				>
+				/>
 			</div>
 		</div>
 	</div>

@@ -84,20 +84,20 @@ async function next() {
 				class="rounded-6 border p-3 text-left"
 				:class="
 					style === name
-						? 'border-rw-accent bg-rw-blue-soft'
-						: 'border-rw-border hover:bg-rw-surface-2'
+						? 'border-outline-gray-4 bg-surface-gray-2'
+						: 'border-outline-gray-2 hover:bg-surface-gray-2'
 				"
 				:aria-pressed="style === name"
 				@click="pick(name)"
 			>
 				<span class="block text-sm font-medium">{{ name }}</span
-				><span class="text-xs text-rw-ink-2">{{ p.text }}</span>
+				><span class="text-xs text-ink-gray-7">{{ p.text }}</span>
 			</button>
 		</div>
-		<button class="text-sm text-rw-accent-text underline" @click="open = !open">
+		<button class="text-sm text-ink-gray-8 underline" @click="open = !open">
 			{{ open ? "Hide" : "Fine-tune with sliders" }}
 		</button>
-		<div v-if="open" class="space-y-4 rounded-6 border border-rw-border p-4">
+		<div v-if="open" class="space-y-4 rounded-6 border border-outline-gray-2 p-4">
 			<div v-for="[key, label, hint] in SLIDERS" :key="key">
 				<div class="flex justify-between text-sm">
 					<label :for="key" class="font-medium">{{ label }}</label
@@ -113,7 +113,7 @@ async function next() {
 					class="w-full"
 					@input="custom"
 				/>
-				<p class="text-xs text-rw-ink-3">{{ hint }}</p>
+				<p class="text-xs text-ink-gray-5">{{ hint }}</p>
 			</div>
 		</div>
 	</StepFrame>

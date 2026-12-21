@@ -33,6 +33,25 @@ const routes = [
 		meta: { staff: true },
 	},
 	{
+		path: "/jobs",
+		name: "Jobs",
+		component: () => import("@/pages/jobs/Jobs.vue"),
+		meta: { staff: true },
+	},
+	{
+		path: "/jobs/:name",
+		name: "Job",
+		component: () => import("@/pages/jobs/JobDetail.vue"),
+		props: true,
+		meta: { staff: true },
+	},
+	{
+		path: "/technicians",
+		name: "Technicians",
+		component: () => import("@/pages/jobs/Technicians.vue"),
+		meta: { staff: true },
+	},
+	{
 		path: "/pin",
 		name: "Pin",
 		component: () => import("@/pages/PinPage.vue"),

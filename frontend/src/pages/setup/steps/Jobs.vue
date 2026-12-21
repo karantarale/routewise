@@ -40,8 +40,8 @@ const options = [
 			class="rounded-4 px-3 py-2 text-sm"
 			:class="
 				counts.jobs_open
-					? 'bg-rw-green-soft text-rw-green-ink'
-					: 'bg-rw-surface-2 text-rw-ink-2'
+					? 'bg-surface-green-2 text-ink-green-6'
+					: 'bg-surface-gray-2 text-ink-gray-7'
 			"
 		>
 			{{ counts.jobs_open }} open job{{ counts.jobs_open === 1 ? "" : "s" }} so far.
@@ -53,31 +53,27 @@ const options = [
 				:href="o.href"
 				target="_blank"
 				rel="noopener"
-				class="rounded-6 border border-rw-border p-4 hover:bg-rw-surface-2"
+				class="rounded-6 border border-outline-gray-2 p-4 hover:bg-surface-gray-2"
 			>
 				<span class="block text-sm font-semibold">{{ o.title }}</span
-				><span class="mt-1 block text-xs text-rw-ink-2">{{ o.text }}</span
-				><span class="mt-3 inline-block text-sm text-rw-accent-text">{{ o.cta }} →</span>
+				><span class="mt-1 block text-xs text-ink-gray-7">{{ o.text }}</span
+				><span class="mt-3 inline-block text-sm text-ink-gray-8">{{ o.cta }} →</span>
 			</a>
 		</div>
-		<div class="rounded-6 border border-rw-border p-4">
+		<div class="rounded-6 border border-outline-gray-2 p-4">
 			<h3 class="text-sm font-semibold">Jobs from Sales Orders</h3>
-			<p class="mt-1 text-xs text-rw-ink-2">
+			<p class="mt-1 text-xs text-ink-gray-7">
 				Open a submitted Sales Order and click <b>RouteWise &gt; Create Service Jobs</b>.
 				You get one job for each item line, dated by its delivery date. Pick the job type
 				that gives these jobs their duration and skills.
 			</p>
 			<label class="mt-3 block text-sm font-medium" for="djt">Default job type</label>
-			<select
-				id="djt"
-				v-model="jobType"
-				class="mt-1 w-full rounded-4 border border-rw-border bg-rw-surface px-3 py-2 text-sm"
-			>
+			<select id="djt" v-model="jobType" class="form-select mt-1 w-full">
 				<option value="">None (60 minutes, no skills)</option>
 				<option v-for="t in jobTypes" :key="t" :value="t">{{ t }}</option>
 			</select>
 		</div>
-		<p class="text-xs text-rw-ink-3">
+		<p class="text-xs text-ink-gray-5">
 			Each job needs an address with a map pin. Addresses you type in Desk are looked up
 			automatically.
 		</p>

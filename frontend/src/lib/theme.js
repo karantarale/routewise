@@ -1,28 +1,20 @@
 // Copyright (c) 2026, Karan and contributors
 // For license information, please see license.txt
 
-import { ref, watchEffect } from "vue";
+import { useColorScheme } from "frappe-ui";
+import { computed } from "vue";
 
-const KEY = "rw_theme";
-const saved = (() => {
-	try {
-		return localStorage.getItem(KEY);
-	} catch (e) {
-		return null;
-	}
-})();
+// frappe-ui owns light, dark and system (the "theme" key and <html data-theme>).
+// Carry over the choice saved by earlier versions under "rw_theme", once.
+try {
+	const old = localStorage.getItem("rw_theme");
+	if (old && !localStorage.getItem("theme")) localStorage.setItem("theme", old);
+	localStorage.removeItem("rw_theme");
+} catch (e) {
+	/* storage can be blocked: the system setting applies */
+}
 
-export const dark = ref(
-	saved ? saved === "dark" : window.matchMedia?.("(prefers-color-scheme: dark)").matches
-);
+export const scheme = useColorScheme();
 
-watchEffect(() => {
-	document.documentElement.dataset.theme = dark.value ? "dark" : "light";
-	try {
-		localStorage.setItem(KEY, dark.value ? "dark" : "light");
-	} catch (e) {
-		/* storage can be blocked: the theme just won't be remembered */
-	}
-});
-
-export const toggleTheme = () => (dark.value = !dark.value);
+// True when the page is painted dark, "system" resolved. The maps follow it.
+export const dark = computed(() => scheme.resolvedColorScheme.value === "dark");

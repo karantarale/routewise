@@ -1,10 +1,10 @@
 <script setup>
-import { toast } from "frappe-ui";
-import { computed } from "vue";
+import { Badge, Button, Dropdown, Tooltip, toast } from "frappe-ui";
+import { computed, h } from "vue";
 import { call } from "@/lib/api";
-import { PRIORITY_STYLE } from "@/lib/colors";
+import { statusTheme } from "@/lib/colors";
 import { fmtTime } from "@/lib/time";
-import Icon from "./Icon.vue";
+import PriorityLabel from "./PriorityLabel.vue";
 
 const props = defineProps({
 	job: Object,
@@ -15,12 +15,68 @@ const props = defineProps({
 	readonly: Boolean,
 });
 const emit = defineEmits(["close", "lock", "remove", "move"]);
-const others = computed(() => (props.technicians || []).filter((t) => t.name !== props.tech));
-const progress = computed(() =>
-	[props.stop?.done_status, props.stop?.late_min ? `${props.stop.late_min} min late` : ""]
-		.filter(Boolean)
-		.join(" · ")
+
+const techName = (id) => {
+	const t = (props.technicians || []).find((x) => x.name === id);
+	return t?.technician_name || id;
+};
+const status = computed(() => {
+	if (!props.tech) return "Not planned";
+	const s = props.stop?.done_status;
+	return s === "Arrived" ? "On site" : s || "Scheduled";
+});
+
+const moveOptions = computed(() =>
+	(props.technicians || [])
+		.filter((t) => t.name !== props.tech)
+		.map((t) => ({
+			label: t.technician_name || t.name,
+			slots: {
+				prefix: () =>
+					h("span", {
+						class: "size-2 shrink-0 rounded-full",
+						style: { background: props.colors[t.name] },
+					}),
+			},
+			onClick: () => emit("move", t.name),
+		}))
 );
+
+const more = computed(() => [
+	{
+		label: "Open in Desk",
+		icon: "lucide-external-link",
+		onClick: () => window.open(`/desk/service-job/${props.job.name}`, "_blank"),
+	},
+	...(props.tech
+		? [
+				{
+					label: "Copy tracking link",
+					icon: "lucide-link",
+					onClick: copyTrackingLink,
+				},
+		  ]
+		: []),
+	...(props.job?.contact_phone
+		? [
+				{
+					label: `Call ${props.job.contact_phone}`,
+					icon: "lucide-phone",
+					onClick: () => (window.location.href = `tel:${props.job.contact_phone}`),
+				},
+		  ]
+		: []),
+	...(props.tech && !props.readonly
+		? [
+				{
+					label: "Remove from plan",
+					icon: "lucide-circle-minus",
+					theme: "red",
+					onClick: () => emit("remove"),
+				},
+		  ]
+		: []),
+]);
 
 // For a customer who calls: the same page the messages link to.
 async function copyTrackingLink() {
@@ -35,114 +91,117 @@ async function copyTrackingLink() {
 </script>
 
 <template>
-	<aside
-		v-if="job"
-		class="absolute bottom-3 left-3 z-10 w-[320px] max-w-[calc(100%-1.5rem)] glass rounded-6 p-3 text-sm"
-		aria-label="Job details"
+	<Transition
+		enter-active-class="transition duration-150 ease-out"
+		enter-from-class="translate-y-1 opacity-0"
+		leave-active-class="transition duration-100 ease-in"
+		leave-to-class="opacity-0"
 	>
-		<div class="flex items-start gap-2">
-			<div class="min-w-0 flex-1">
-				<h3 class="truncate font-semibold">{{ job.customer_name || job.name }}</h3>
-				<p class="text-xs text-rw-ink-3">{{ job.name }} · {{ job.job_type }}</p>
+		<aside
+			v-if="job"
+			class="glass absolute right-3 top-14 z-20 w-[22rem] max-w-[calc(100%-1.5rem)] rounded-6"
+			role="dialog"
+			:aria-label="job.customer_name || job.name"
+		>
+			<div class="flex items-center gap-2 px-4 pt-3">
+				<span
+					v-if="tech"
+					class="size-2.5 shrink-0 rounded-full"
+					:style="{ background: colors[tech] }"
+					aria-hidden="true"
+				/>
+				<span class="truncate text-sm text-ink-gray-5">{{
+					tech ? techName(tech) : "Not planned"
+				}}</span>
+				<Button
+					variant="ghost"
+					size="sm"
+					icon="lucide-x"
+					aria-label="Close"
+					class="-mr-2 ml-auto"
+					@click="emit('close')"
+				/>
 			</div>
-			<span class="text-xs font-semibold" :class="PRIORITY_STYLE[job.priority]?.cls">{{
-				job.priority
-			}}</span>
-			<button
-				class="text-rw-ink-3 hover:text-rw-ink"
-				aria-label="Close"
-				@click="emit('close')"
+			<div class="px-4 pt-1">
+				<h2 class="truncate text-lg-semibold text-ink-gray-9">
+					{{ job.customer_name || job.name }}
+				</h2>
+				<p class="mt-1 truncate text-sm text-ink-gray-5">
+					{{ [job.job_type, job.name].filter(Boolean).join(" · ") }}
+				</p>
+			</div>
+
+			<dl
+				class="mt-3 grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-y-2 border-t border-outline-gray-2 px-4 py-3 text-base"
 			>
-				<Icon name="x" />
-			</button>
-		</div>
-		<dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-			<dt class="text-rw-ink-3">Technician</dt>
-			<dd class="flex items-center gap-1.5">
-				<template v-if="tech"
-					><span class="h-2 w-2 rounded-full" :style="{ background: colors[tech] }" />{{
-						tech
-					}}</template
-				><template v-else>Not planned</template>
-			</dd>
-			<template v-if="stop"
-				><dt class="text-rw-ink-3">Arrives</dt>
-				<dd>{{ fmtTime(stop.arrive) }} · done {{ fmtTime(stop.finish) }}</dd></template
-			>
-			<dt class="text-rw-ink-3">Window</dt>
-			<dd>
-				{{
-					job.window_from
-						? `${fmtTime(job.window_from)}–${fmtTime(job.window_to)}`
-						: "Any time"
-				}}
-				· {{ job.duration_min }} min
-			</dd>
-			<template v-if="progress"
-				><dt class="text-rw-ink-3">Progress</dt>
-				<dd class="font-medium">{{ progress }}</dd></template
-			>
-			<template v-if="job.skills?.length"
-				><dt class="text-rw-ink-3">Skills</dt>
-				<dd>{{ job.skills.join(", ") }}</dd></template
-			>
-			<template v-if="stop?.warnings"
-				><dt class="text-rw-ink-3">Warning</dt>
-				<dd class="text-rw-amber-ink">Time window is missed</dd></template
-			>
-		</dl>
-		<div v-if="!readonly" class="mt-3 flex flex-wrap items-center gap-1.5">
-			<button
-				v-if="tech"
-				class="inline-flex items-center gap-1 rounded-3 border border-rw-border px-2 py-1 text-xs hover:bg-rw-surface-2"
-				@click="emit('lock', !stop?.locked)"
-			>
-				<Icon :name="stop?.locked ? 'unlock' : 'lock'" :size="12" />
-				{{ stop?.locked ? "Unlock" : "Lock" }}
-			</button>
-			<button
-				v-if="tech"
-				class="inline-flex items-center gap-1 rounded-3 border border-rw-border px-2 py-1 text-xs hover:bg-rw-surface-2"
-				@click="emit('remove')"
-			>
-				<Icon name="x" :size="12" /> Remove
-			</button>
-			<select
-				class="rounded-3 border border-rw-border bg-rw-surface px-2 py-1 text-xs"
-				aria-label="Move to technician"
-				@change="
-					(e) => {
-						if (e.target.value) emit('move', e.target.value);
-						e.target.value = '';
-					}
-				"
-			>
-				<option value="">Move to…</option>
-				<option v-for="t in others" :key="t.name" :value="t.name">
-					{{ t.technician_name || t.name }}
-				</option>
-			</select>
-			<button
-				v-if="tech"
-				class="ml-auto text-xs text-rw-ink-3 underline"
-				title="Copy the customer's tracking link"
-				@click="copyTrackingLink"
-			>
-				Tracking link
-			</button>
-			<a
-				:href="`/desk/service-job/${job.name}`"
-				target="_blank"
-				class="text-xs text-rw-ink-3 underline"
-				:class="tech ? '' : 'ml-auto'"
-				>Open</a
-			>
-			<a
-				v-if="job.contact_phone"
-				:href="`tel:${job.contact_phone}`"
-				class="inline-flex items-center gap-1 text-xs text-rw-ink-2"
-				><Icon name="phone" :size="12"
-			/></a>
-		</div>
-	</aside>
+				<dt class="text-ink-gray-5">Status</dt>
+				<dd class="flex items-center gap-2">
+					<Badge :label="status" :theme="statusTheme(status)" variant="subtle" />
+					<span v-if="stop?.late_min" class="text-sm text-ink-red-5"
+						>{{ stop.late_min }} min late</span
+					>
+				</dd>
+				<template v-if="stop">
+					<dt class="text-ink-gray-5">Arrive</dt>
+					<dd
+						class="tabular-nums"
+						:class="stop.warnings ? 'text-ink-red-5' : 'text-ink-gray-8'"
+					>
+						{{ fmtTime(stop.arrive) }}–{{ fmtTime(stop.finish) }}
+					</dd>
+				</template>
+				<dt class="text-ink-gray-5">Window</dt>
+				<dd class="tabular-nums text-ink-gray-8">
+					{{
+						job.window_from
+							? `${fmtTime(job.window_from)}–${fmtTime(job.window_to)}`
+							: "Any time"
+					}}
+					<span v-if="stop?.warnings" class="text-ink-red-5"> · missed</span>
+				</dd>
+				<dt class="text-ink-gray-5">Duration</dt>
+				<dd class="text-ink-gray-8">{{ job.duration_min }} min</dd>
+				<template v-if="job.priority">
+					<dt class="text-ink-gray-5">Priority</dt>
+					<dd><PriorityLabel :priority="job.priority" /></dd>
+				</template>
+				<template v-if="job.skills?.length">
+					<dt class="text-ink-gray-5">Skills</dt>
+					<dd class="flex flex-wrap gap-1">
+						<Badge v-for="s in job.skills" :key="s" :label="s" variant="outline" />
+					</dd>
+				</template>
+			</dl>
+
+			<div class="flex items-center gap-2 border-t border-outline-gray-2 px-4 py-3">
+				<Dropdown v-if="!readonly" :options="moveOptions">
+					<Button
+						variant="subtle"
+						:label="tech ? 'Move to' : 'Place with'"
+						icon-left="lucide-arrow-right-left"
+						icon-right="lucide-chevron-down"
+					/>
+				</Dropdown>
+				<Tooltip
+					v-if="tech && !readonly"
+					:text="stop?.locked ? 'Unlock' : 'Lock: re-plan keeps it'"
+				>
+					<Button
+						variant="subtle"
+						:icon="stop?.locked ? 'lucide-lock' : 'lucide-lock-open'"
+						:aria-label="stop?.locked ? 'Unlock' : 'Lock'"
+						@click="emit('lock', !stop?.locked)"
+					/>
+				</Tooltip>
+				<Dropdown :options="more" align="end">
+					<Button
+						variant="ghost"
+						icon="lucide-ellipsis"
+						aria-label="More actions"
+						class="ml-auto"
+					/>
+				</Dropdown>
+			</div>
+		</aside>
+	</Transition>
 </template>
