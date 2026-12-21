@@ -30,7 +30,8 @@ Jobs, customers, addresses, Sales Orders and invoices stay in one system. There 
 | --- | --- |
 | Planning | Skills, working hours and breaks, overtime, priorities, depots, and a fair spread of work. The planner never breaks a hard rule. |
 | Roads | OpenRouteService, Valhalla, OSRM or Google Maps, with typical rush-hour traffic from HERE or Google. Or no service at all: **Estimates only**. |
-| Dispatch | One screen with a map, a list for each technician, a timeline and the jobs that were not planned. |
+| Dispatch | One screen with a map, a list for each technician, a timeline and the jobs that were not planned. Lists of the day's service jobs and technicians, and a page for each job. |
+| Design | The frappe-ui design of Frappe apps, in light and dark, on a computer and on a phone. |
 | Technicians | A phone app that installs from the browser, with an offline queue. |
 | Customers | Visit updates by email or text message, and a public tracking page. |
 | Safety | Roles for managers, dispatchers and technicians. The server checks each permission. Keys are stored as passwords. |

@@ -15,7 +15,7 @@ This page is a reference for dispatchers and managers. Read it when a plan is no
 
 ## 4. Open the Page
 
-- The planning style of a day: the style list in the Dispatch toolbar.
+- The planning style of a day: the style button next to **Re-plan** on the Dispatch screen.
 - The default style and the sliders: RouteWise Settings, tab **Planning**.
 - The reasons: the **Not planned** panel on the Dispatch screen, and the table **Jobs that were not planned** on the Route Plan form.
 
@@ -183,13 +183,13 @@ Each job without a route shows one reason. RouteWise checks the reasons in the o
 | **Outside working hours** | OUTSIDE_HOURS | The time window is outside the hours of every technician. | Change the window or the hours. |
 | **Does not fit** | DOES_NOT_FIT | The job does not fit in any working day, or the days are full. | Add overtime, move a job, or use another day. |
 | **No room before the due date** | DOES_NOT_FIT_HORIZON | (Several days) Every day up to the due date is full. | Add overtime, move a job, or change the due date. |
-| **Fits, but costs extra driving** | NOT_WORTH_IT | The job fits, but the planner left it out for the extra driving. | Click **Put it there** if you accept the extra driving. |
+| **Fits, but costs extra driving** | NOT_WORTH_IT | The job fits, but the planner left it out for the extra driving. | Click **Put with (technician)** if you accept the extra driving. |
 | **Removed from the plan** | UNASSIGNED | A dispatcher removed it. | Drag it back onto a route. |
 | **Not planned yet** | NEW | The job was added after the last plan run. | Click **Re-plan** or **Fill gaps**. |
 
 After a plan run, RouteWise tries each dropped job in each place of each allowed route:
 
-- When it fits, the reason becomes **Fits, but costs extra driving**. The card shows **Put it there** with the technician and the extra minutes.
+- When it fits, the reason becomes **Fits, but costs extra driving**. The card shows **Put with (technician)**. Hold the pointer on it to see the extra minutes.
 - When it fits nowhere, the card says what blocks it.
 
 ## 6. Troubleshooting

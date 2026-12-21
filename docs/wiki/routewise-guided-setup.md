@@ -18,15 +18,15 @@ A RouteWise Manager or a System Manager does this once, after the install. The m
 
 ## 4. Open the Page
 
-1. Open `/routewise/setup`, or click **Setup** in the RouteWise top bar.
+1. Open `/routewise/setup`, or click **RouteWise** at the top of the sidebar and click **Guided setup**.
 2. In Desk, you can also click **Guided setup** in the RouteWise sidebar, or **Open guided setup** on the RouteWise Settings form.
 
 The page has three parts:
 
 | Part | What it shows |
 |---|---|
-| Step list (left) | The 11 steps. Each step has a mark and a one-line summary of what is saved. A green mark means done. An amber mark means it needs attention. The list shows on wide screens only. |
-| Step (center) | The fields of the step, **Back**, and **Next**. The top line shows **Step N of 11**. |
+| Step list (left) | The 11 steps. Each step has a mark and a one-line summary of what is saved. A check mark means done. An amber warning mark means it needs attention. The list shows on wide screens only. |
+| Step (center) | The fields of the step, **Back**, and **Next**. The header shows **Step N of 11**. |
 | Map (right) | The depots, a test route, or the pin you place. It shows on wide screens only. |
 
 Each step saves when you click **Next**. You can close the page and continue later. The page opens at the step where you stopped.

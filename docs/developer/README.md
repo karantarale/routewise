@@ -24,10 +24,10 @@ routewise/                       repository root
 ├── README.md
 ├── docs/                        this documentation
 ├── frontend/                    Vue SPA (Vite). Builds into routewise/public/frontend
-│   ├── src/pages/               setup/, dispatch/, insights/, tech/, PinPage.vue
+│   ├── src/pages/               setup/, dispatch/, insights/, jobs/, tech/, PinPage.vue
 │   ├── src/components/          map, timeline, lists, dialogs
 │   ├── src/stores/              plan.js (Dispatch), setup.js, techRoute.js
-│   ├── src/lib/                 api, basemap, boot, colors, geo, mapImages, navigate,
+│   ├── src/lib/                 api, basemap, boot, colors, day, geo, mapImages, navigate,
 │   │                            photo, polyline, socket, theme, time
 │   ├── public/                  sw.js, manifest.json, icon.svg
 │   └── e2e/                     Playwright specs

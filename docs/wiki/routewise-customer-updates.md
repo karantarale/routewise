@@ -69,7 +69,7 @@ For example, a planned arrival at 10:07 with a 60-minute window gives "between 1
 
 1. Open **Dispatch** on the day of the job.
 2. Click the job.
-3. On the job card, click **Tracking link**. The link is copied.
+3. On the job card, click **More actions** > **Copy tracking link**. The link is copied.
 4. Paste the link in your message to the customer.
 
 The link is saved on the job. It stays the same link each time.

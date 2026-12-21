@@ -21,18 +21,31 @@ RouteWise has its own pages at `/routewise`. Open them in one of these ways:
 - In Desk, open the **RouteWise** sidebar. Click **Dispatch** or **Guided setup**.
 - Type `/routewise` after the site address.
 
-The top bar of the RouteWise pages has these links:
+On a computer, the RouteWise pages have a sidebar on the left. On a phone, the same links are in a bar at the bottom of the screen.
+
+The sidebar has these links:
 
 | Link | Who sees it | What it opens |
 |---|---|---|
 | **Dispatch** | Managers and dispatchers | The planning screen. See [Dispatch](routewise-dispatch.md). |
+| **Service jobs** | Managers and dispatchers | The jobs of a day as a list. See [Jobs](routewise-jobs.md). |
+| **Technicians** | Managers and dispatchers | The technicians and how full their day is. See [Technicians](routewise-technicians.md). |
 | **Insights** | Managers and dispatchers | Planned against done. See [Insights](routewise-insights.md). |
-| **Setup** | Managers | The guided setup. See [Guided Setup](routewise-guided-setup.md). |
-| **Desk** | Managers and dispatchers | The ERPNext Desk. |
+| **Technician app** | Users who are also technicians | The phone app. See [Technician App](routewise-technician-app.md). |
+
+Click **RouteWise** at the top of the sidebar to open the menu. On a phone, tap **More**. The menu has these items:
+
+| Item | Who sees it | What it does |
+|---|---|---|
+| **Guided setup** | Managers | Opens the guided setup. See [Guided Setup](routewise-guided-setup.md). |
+| **RouteWise settings** | Managers | Opens RouteWise Settings in Desk. See [Settings](routewise-settings.md). |
+| **Open Desk** | Managers and dispatchers | Opens the ERPNext Desk. |
+| **Theme** | Managers and dispatchers | Sets **Light**, **Dark** or **System**. **System** follows the setting of the computer. |
+| **Log out** | Managers and dispatchers | Logs you out. |
 
 A technician who opens `/routewise` goes to the technician app at `/routewise/tech`.
 
-📷 Screenshot placeholder: the RouteWise top bar with Dispatch, Insights, Setup and Desk.
+📷 Screenshot placeholder: the RouteWise sidebar with Dispatch, Service jobs, Technicians and Insights.
 
 ## 5. Procedure
 
