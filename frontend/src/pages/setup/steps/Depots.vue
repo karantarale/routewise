@@ -65,7 +65,7 @@ async function next() {
 	>
 		<ul
 			v-if="state.depots.length"
-			class="divide-y divide-rw-border rounded-6 border border-rw-border"
+			class="divide-y divide-outline-gray-2 rounded-6 border border-outline-gray-2"
 		>
 			<li
 				v-for="d in state.depots"
@@ -73,15 +73,15 @@ async function next() {
 				class="flex items-center gap-2 px-3 py-2 text-sm"
 			>
 				<span
-					class="grid h-5 w-5 place-items-center rounded-1 bg-rw-inverse text-xs text-rw-inverse-ink"
+					class="grid h-5 w-5 place-items-center rounded-full bg-surface-gray-7 text-xs text-ink-white"
 					>D</span
 				>{{ d.name
-				}}<span class="ml-auto text-xs text-rw-ink-3"
+				}}<span class="ml-auto text-xs text-ink-gray-5"
 					>{{ d.latitude?.toFixed(4) }}, {{ d.longitude?.toFixed(4) }}</span
 				>
 			</li>
 		</ul>
-		<div class="space-y-4 rounded-6 border border-rw-border p-4">
+		<div class="space-y-4 rounded-6 border border-outline-gray-2 p-4">
 			<h3 class="text-sm font-semibold">
 				{{ state.depots.length ? "Add another depot" : "Add your first depot" }}
 			</h3>
@@ -90,18 +90,18 @@ async function next() {
 					id="dn"
 					v-model="form.name"
 					placeholder="North depot"
-					class="w-full rounded-4 border border-rw-border bg-rw-surface px-3 py-2 text-sm"
+					class="form-input w-full"
 			/></Field>
 			<Field
 				label="Address"
 				hint="Pick a result, then drag the map pin or click to fine-tune."
 				><AddressSearch @pick="(r) => pin(r, r.label)"
 			/></Field>
-			<p v-if="form.lat != null" class="text-xs text-rw-green-ink">
+			<p v-if="form.lat != null" class="text-xs text-ink-green-6">
 				Pin set at {{ form.lat }}, {{ form.lng }}
 			</p>
 			<button
-				class="rounded-4 bg-rw-surface-3 px-3 py-2 text-sm font-medium hover:bg-rw-surface-3"
+				class="inline-flex h-7 items-center rounded-4 bg-surface-gray-2 px-2.5 text-base text-ink-gray-8 transition-colors hover:bg-surface-gray-3"
 				:disabled="adding"
 				@click="add"
 			>

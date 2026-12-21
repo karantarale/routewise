@@ -43,10 +43,21 @@ export const stopImage = (color, n, locked) =>
 		label(ctx, String(n), textColor(color), n > 9 ? 17 : 20);
 	});
 
+// Not planned: amber marks what needs a decision. A soft halo around a small dot.
+const AMBER = "#e79913";
 export const plannedLessImage = () =>
 	canvas((ctx) => {
-		disc(ctx, "#8a8f98", "#d63a2f", 4);
-		label(ctx, "!", "#fff", 22);
+		ctx.beginPath();
+		ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2 - 4, 0, Math.PI * 2);
+		ctx.fillStyle = "rgba(231, 153, 19, 0.22)";
+		ctx.fill();
+		ctx.beginPath();
+		ctx.arc(SIZE / 2, SIZE / 2, 9, 0, Math.PI * 2);
+		ctx.fillStyle = AMBER;
+		ctx.fill();
+		ctx.lineWidth = 3;
+		ctx.strokeStyle = "#fff";
+		ctx.stroke();
 	});
 
 export const depotImage = () =>
@@ -55,10 +66,20 @@ export const depotImage = () =>
 		ctx.strokeStyle = "#fff";
 		ctx.lineWidth = 3;
 		ctx.beginPath();
-		ctx.roundRect(5, 5, SIZE - 10, SIZE - 10, 8);
+		ctx.roundRect(5, 5, SIZE - 10, SIZE - 10, 10);
 		ctx.fill();
 		ctx.stroke();
-		label(ctx, "D", "#fff", 20);
+		// A small house, as on the prototype
+		const c = SIZE / 2;
+		ctx.fillStyle = "#fff";
+		ctx.beginPath();
+		ctx.moveTo(c - 8, c + 8);
+		ctx.lineTo(c - 8, c - 1);
+		ctx.lineTo(c, c - 8);
+		ctx.lineTo(c + 8, c - 1);
+		ctx.lineTo(c + 8, c + 8);
+		ctx.closePath();
+		ctx.fill();
 	});
 
 export const homeImage = (color = "#1f2933") =>

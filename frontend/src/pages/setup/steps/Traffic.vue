@@ -2,7 +2,6 @@
 import { toast } from "frappe-ui";
 import { computed, inject, reactive, ref } from "vue";
 import Field from "@/components/Field.vue";
-import Icon from "@/components/Icon.vue";
 import { call } from "@/lib/api";
 import { toSec } from "@/lib/time";
 import { useSetup } from "@/stores/setup";
@@ -135,17 +134,17 @@ const FROM = 5 * 3600,
 const pct = (t) => Math.min(100, Math.max(0, ((toSec(t) - FROM) / SPAN) * 100));
 const tone = (f) =>
 	f < 1.1
-		? "bg-rw-green-soft text-rw-green-ink"
+		? "bg-surface-green-2 text-ink-green-6"
 		: f < 1.3
-		? "bg-rw-amber-soft text-rw-amber-ink"
-		: "bg-rw-red-soft text-rw-red-ink";
+		? "bg-surface-amber-2 text-ink-amber-6"
+		: "bg-surface-red-2 text-ink-red-5";
 const bars = computed(() =>
 	rows.value
 		.filter((r) => r.from && r.to && toSec(r.to) > toSec(r.from))
 		.map((r) => ({ ...r, left: pct(r.from), width: pct(r.to) - pct(r.from) }))
 );
 const ticks = [5, 8, 11, 14, 17, 20];
-const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 text-sm";
+const input = "form-input";
 </script>
 
 <template>
@@ -164,8 +163,8 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 				class="flex cursor-pointer gap-3 rounded-6 border p-3 transition"
 				:class="
 					form.mode === m.id
-						? 'border-rw-accent bg-rw-blue-soft'
-						: 'border-rw-border hover:bg-rw-surface-2'
+						? 'border-outline-gray-4 bg-surface-gray-2'
+						: 'border-outline-gray-2 hover:bg-surface-gray-2'
 				"
 			>
 				<input
@@ -177,7 +176,7 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 				/>
 				<span
 					><span class="block text-sm font-medium">{{ m.title }}</span
-					><span class="block text-xs text-rw-ink-2">{{ m.text }}</span></span
+					><span class="block text-xs text-ink-gray-7">{{ m.text }}</span></span
 				>
 			</label>
 		</fieldset>
@@ -201,7 +200,7 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 					autocomplete="off"
 					:placeholder="keySaved ? keyHint : ''"
 					:class="input"
-					class="w-full"
+					class="form-input w-full"
 				/>
 			</Field>
 			<div class="grid grid-cols-2 items-end gap-3">
@@ -210,7 +209,12 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 					for="step"
 					hint="HERE is asked once per step. Smaller is more exact and uses more of your transactions."
 				>
-					<select id="step" v-model="form.step" :class="input" class="w-full">
+					<select
+						id="step"
+						v-model="form.step"
+						:class="input"
+						class="form-select w-full"
+					>
 						<option value="30">30 minutes</option>
 						<option value="60">60 minutes</option>
 						<option value="120">120 minutes</option>
@@ -218,7 +222,7 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 				</Field>
 				<div class="pb-6">
 					<button
-						class="rounded-4 bg-rw-surface-3 px-3 py-2 text-sm font-medium hover:bg-rw-surface-3"
+						class="inline-flex h-7 items-center rounded-4 bg-surface-gray-2 px-2.5 text-base text-ink-gray-8 transition-colors hover:bg-surface-gray-3"
 						:disabled="updating || (!form.key && !keySaved)"
 						@click="update"
 					>
@@ -226,24 +230,26 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 					</button>
 				</div>
 			</div>
-			<p v-if="result && !result.ok" class="text-sm text-rw-red-ink">{{ result.message }}</p>
-			<p v-else-if="result?.ok" class="flex items-center gap-1.5 text-sm text-rw-green-ink">
-				<Icon name="check" /> Got typical traffic for {{ result.periods.length }} periods
-				({{ result.requests }} {{ provider }} requests).
+			<p v-if="result && !result.ok" class="text-sm text-ink-red-5">{{ result.message }}</p>
+			<p v-else-if="result?.ok" class="flex items-center gap-1.5 text-sm text-ink-green-6">
+				<span class="lucide-check size-4 shrink-0" aria-hidden="true" /> Got typical
+				traffic for {{ result.periods.length }} periods ({{ result.requests }}
+				{{ provider }} requests).
 			</p>
-			<p v-else-if="updatedOn" class="text-xs text-rw-ink-3">
+			<p v-else-if="updatedOn" class="text-xs text-ink-gray-5">
 				Last updated {{ when(updatedOn) }}. RouteWise updates it again on the 1st of each
 				month.
 			</p>
-			<p v-else class="text-xs text-rw-ink-3">
+			<p v-else class="text-xs text-ink-gray-5">
 				Not updated yet. Press Update from {{ provider }} after you enter the key.
 			</p>
 		</template>
 
 		<template v-if="form.mode !== 'Off'">
 			<label class="flex items-center gap-2 text-sm"
-				><input v-model="form.weekdays" type="checkbox" /> Weekdays only
-				<span class="text-xs text-rw-ink-3"
+				><input class="form-checkbox" v-model="form.weekdays" type="checkbox" /> Weekdays
+				only
+				<span class="text-xs text-ink-gray-5"
 					>(weekends are planned at free flow)</span
 				></label
 			>
@@ -252,16 +258,16 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 				<div class="mb-1 flex items-center justify-between text-sm font-medium">
 					Slow-down by time of day
 					<span v-if="form.mode === 'Manual'" class="flex gap-3 text-xs font-normal">
-						<button class="text-rw-accent-text underline" @click="rush">
+						<button class="text-ink-gray-8 underline" @click="rush">
 							Use typical rush hours
 						</button>
-						<button class="text-rw-accent-text underline" @click="addRow">
+						<button class="text-ink-gray-8 underline" @click="addRow">
 							Add a period
 						</button>
 					</span>
 				</div>
 				<div
-					class="relative h-9 overflow-hidden rounded-4 bg-rw-surface-2"
+					class="relative h-9 overflow-hidden rounded-4 bg-surface-gray-2"
 					role="img"
 					:aria-label="
 						bars.length
@@ -283,7 +289,7 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 						}}
 					</div>
 				</div>
-				<div class="relative mt-1 h-4 text-[11px] text-rw-ink-3">
+				<div class="relative mt-1 h-4 text-[11px] text-ink-gray-5">
 					<span
 						v-for="t in ticks"
 						:key="t"
@@ -292,7 +298,7 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 						>{{ String(t).padStart(2, "0") }}:00</span
 					>
 				</div>
-				<p class="mt-1 text-xs text-rw-ink-3">
+				<p class="mt-1 text-xs text-ink-gray-5">
 					Times with no slow-down are planned at free flow.
 				</p>
 			</div>
@@ -302,7 +308,7 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 					<template v-if="form.mode === 'Manual'">
 						<input v-model="r.from" type="time" :class="input" aria-label="From" /> to
 						<input v-model="r.to" type="time" :class="input" aria-label="To" />
-						<span class="text-rw-ink-3">×</span
+						<span class="text-ink-gray-5">×</span
 						><input
 							v-model.number="r.factor"
 							type="number"
@@ -310,11 +316,11 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 							min="1"
 							max="3"
 							:class="input"
-							class="w-20"
+							class="form-input w-20"
 							aria-label="Slow-down"
 						/>
 						<button
-							class="ml-auto text-xs text-rw-ink-3 hover:text-rw-red-ink"
+							class="ml-auto text-xs text-ink-gray-5 hover:text-ink-red-5"
 							:aria-label="`Remove the period from ${r.from}`"
 							@click="rows.splice(i, 1)"
 						>
@@ -324,14 +330,14 @@ const input = "rounded-4 border border-rw-border bg-rw-surface px-2.5 py-1.5 tex
 					<template v-else
 						><span class="tabular-nums">{{ r.from }} – {{ r.to }}</span
 						><span class="font-medium">×{{ r.factor }}</span
-						><span class="ml-auto text-xs text-rw-ink-3">{{
+						><span class="ml-auto text-xs text-ink-gray-5">{{
 							r.source
 						}}</span></template
 					>
 				</li>
 			</ul>
-			<p v-if="problem" class="text-sm text-rw-red-ink">{{ problem }}</p>
-			<p class="text-xs text-rw-ink-3">
+			<p v-if="problem" class="text-sm text-ink-red-5">{{ problem }}</p>
+			<p class="text-xs text-ink-gray-5">
 				This is typical traffic, not live traffic. It cannot know about today's accident.
 			</p>
 		</template>

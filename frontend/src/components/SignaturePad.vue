@@ -55,7 +55,7 @@ function wipe() {
 	<div class="relative">
 		<canvas
 			ref="canvas"
-			class="block h-36 w-full touch-none rounded-4 border border-rw-border bg-white"
+			class="block h-36 w-full touch-none rounded-5 border border-outline-gray-2 bg-white"
 			role="img"
 			aria-label="Signature box"
 			@pointerdown.prevent="down"
@@ -71,7 +71,7 @@ function wipe() {
 		<button
 			v-else
 			type="button"
-			class="absolute right-2 top-2 rounded-3 bg-white px-2 py-1 text-xs font-medium text-ink-gray-7 ring-1 ring-outline-gray-2"
+			class="absolute right-2 top-2 inline-flex h-7 items-center rounded bg-gray-100 px-2.5 text-base text-gray-800 hover:bg-gray-200"
 			@click="wipe"
 		>
 			Clear

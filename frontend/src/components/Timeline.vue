@@ -2,7 +2,6 @@
 import { DataSet } from "vis-data/standalone";
 import { Timeline } from "vis-timeline/standalone";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { textOn } from "@/lib/colors";
 import { fmtTime, toSec } from "@/lib/time";
 
 const props = defineProps({
@@ -243,7 +242,7 @@ function buildItems() {
 					className: `job${late ? " late" : ""}${
 						["Done", "Could not do"].includes(s.done_status) ? " finished" : ""
 					}`,
-					style: `background:${color};color:${textOn(color)}`,
+					style: `--c:${color}`,
 					content: jobBar(n, name, s.locked),
 					title: `${esc(name)}<br>${esc(s.job)} · ${fmtTime(s.start)} – ${fmtTime(
 						s.finish

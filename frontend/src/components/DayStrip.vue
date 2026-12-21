@@ -1,7 +1,7 @@
 <script setup>
 import { computed, watch } from "vue";
 import { addDays, fmtDay, isoDay } from "@/lib/time";
-import Icon from "./Icon.vue";
+import { Button } from "frappe-ui";
 
 const props = defineProps({
 	days: Array,
@@ -50,13 +50,14 @@ function weekStart(iso) {
 
 const load = (d) =>
 	d.holiday ? 0 : d.capacity_hours ? d.job_hours / d.capacity_hours : d.jobs ? 2 : 0;
-const tone = (p) => (p >= 1 ? "bg-red-500" : p >= 0.85 ? "bg-amber-500" : "bg-green-500");
+const tone = (p) =>
+	p >= 1 ? "bg-surface-red-7" : p >= 0.85 ? "bg-surface-amber-7" : "bg-surface-gray-7";
 const STATUS = {
-	Published: ["bg-green-500", "Published"],
-	Planned: ["bg-rw-accent", "Planned, not published"],
-	Planning: ["bg-amber-500", "Planning now"],
-	Failed: ["bg-red-500", "Planning failed"],
-	Draft: ["bg-rw-ink-3", "Not planned yet"],
+	Published: ["bg-surface-green-7", "Published"],
+	Planned: ["bg-surface-blue-7", "Planned, not published"],
+	Planning: ["bg-surface-amber-7", "Planning now"],
+	Failed: ["bg-surface-red-7", "Planning failed"],
+	Draft: ["bg-surface-gray-5", "Not planned yet"],
 };
 const weekend = (iso) => [0, 6].includes(new Date(`${iso}T12:00:00`).getDay());
 const label = (d) =>
@@ -67,36 +68,31 @@ const label = (d) =>
 
 <template>
 	<div
-		class="flex flex-col gap-1 border-b border-rw-border bg-rw-surface px-3 py-2 lg:flex-row lg:items-stretch lg:gap-3"
+		class="flex shrink-0 flex-col gap-1 border-b border-outline-gray-1 px-3 py-2 sm:px-5 lg:flex-row lg:items-stretch lg:gap-3"
 	>
 		<div
-			class="flex shrink-0 items-center justify-between lg:w-[9.5rem] lg:flex-col lg:items-start lg:justify-center lg:gap-1.5"
+			class="flex shrink-0 items-center justify-between lg:w-[9rem] lg:flex-col lg:items-start lg:justify-center lg:gap-1"
 		>
-			<div class="leading-tight">
-				<div class="text-sm font-semibold text-rw-ink">{{ range }}</div>
-				<div class="text-xs text-rw-ink-3">{{ year }}</div>
+			<div>
+				<div class="text-base-medium text-ink-gray-8">{{ range }}</div>
+				<div class="text-xs text-ink-gray-5">{{ year }}</div>
 			</div>
-			<div class="flex items-center gap-1">
-				<button
-					class="grid h-7 w-7 place-items-center rounded-3 text-rw-ink-2 hover:bg-rw-surface-2"
+			<div class="-ml-1.5 flex items-center">
+				<Button
+					variant="ghost"
+					size="sm"
+					icon="lucide-chevron-left"
 					aria-label="Previous weeks"
 					@click="emit('shift', addDays(start, -7))"
-				>
-					<Icon name="chevron-left" :size="16" />
-				</button>
-				<button
-					class="h-7 rounded-3 px-2 text-xs font-medium text-rw-ink-2 hover:bg-rw-surface-2"
-					@click="emit('pick', today)"
-				>
-					Today
-				</button>
-				<button
-					class="grid h-7 w-7 place-items-center rounded-3 text-rw-ink-2 hover:bg-rw-surface-2"
+				/>
+				<Button variant="ghost" size="sm" label="Today" @click="emit('pick', today)" />
+				<Button
+					variant="ghost"
+					size="sm"
+					icon="lucide-chevron-right"
 					aria-label="Next weeks"
 					@click="emit('shift', addDays(start, 7))"
-				>
-					<Icon name="chevron-right" :size="16" />
-				</button>
+				/>
 			</div>
 		</div>
 
@@ -112,48 +108,44 @@ const label = (d) =>
 				role="option"
 				:aria-selected="d.date === current"
 				:aria-label="label(d)"
-				class="flex min-w-0 flex-col items-center gap-1 rounded-6 px-1 py-1.5 transition"
+				class="flex min-w-0 flex-col items-center gap-1 rounded-4 px-1 py-1.5 transition-colors"
 				:class="[
-					d.date === current
-						? 'bg-rw-blue-soft ring-1 ring-rw-accent'
-						: 'hover:bg-rw-surface-2',
-					d.holiday || (weekend(d.date) && !d.jobs) ? 'text-rw-ink-3' : 'text-rw-ink',
+					d.date === current ? 'bg-surface-gray-3' : 'hover:bg-surface-gray-2',
+					d.holiday || (weekend(d.date) && !d.jobs)
+						? 'text-ink-gray-4'
+						: 'text-ink-gray-8',
 				]"
 				@click="emit('pick', d.date)"
 			>
-				<span class="text-[11px] font-medium uppercase tracking-wide text-rw-ink-3">{{
+				<span class="text-2xs font-medium uppercase tracking-wide text-ink-gray-5">{{
 					fmtDay(d.date, { weekday: "short" })
 				}}</span>
 				<span
-					class="grid h-7 min-w-7 place-items-center rounded-full px-1 text-sm font-semibold tabular-nums"
-					:class="d.date === today ? 'bg-rw-accent text-white' : ''"
+					class="grid size-6 place-items-center rounded-full text-sm font-semibold tabular-nums"
+					:class="d.date === today ? 'bg-surface-red-7 text-white' : ''"
 					>{{ fmtDay(d.date, { day: "numeric" }) }}</span
 				>
 				<span
 					class="block h-1 w-full max-w-[3.5rem] overflow-hidden rounded-full"
-					:class="
-						d.holiday || !d.jobs
-							? 'border border-dashed border-rw-border'
-							: 'bg-rw-surface-3'
-					"
+					:class="d.holiday || !d.jobs ? 'bg-surface-gray-2' : 'bg-surface-gray-3'"
 				>
 					<span
 						v-if="d.jobs && !d.holiday"
-						class="block h-full"
+						class="block h-full rounded-full"
 						:class="tone(load(d))"
 						:style="{ width: Math.min(100, load(d) * 100) + '%' }"
 					/>
 				</span>
-				<span class="flex h-4 items-center gap-1 text-[11px] tabular-nums text-rw-ink-3">
+				<span class="flex h-4 items-center gap-1 text-2xs tabular-nums text-ink-gray-5">
 					<span
 						v-if="d.plan"
-						class="h-1.5 w-1.5 shrink-0 rounded-full"
-						:class="STATUS[d.plan.status]?.[0] || 'bg-rw-ink-3'"
+						class="size-1.5 shrink-0 rounded-full"
+						:class="STATUS[d.plan.status]?.[0] || 'bg-surface-gray-5'"
 						:title="STATUS[d.plan.status]?.[1]"
 					/>
 					<template v-if="d.holiday">Off</template>
 					<template v-else-if="d.jobs"
-						>{{ d.jobs }}<span class="hidden sm:inline">&nbsp;jobs</span></template
+						>{{ d.jobs }}<span class="max-sm:hidden">&nbsp;jobs</span></template
 					>
 					<template v-else>–</template>
 				</span>
@@ -161,16 +153,16 @@ const label = (d) =>
 		</div>
 
 		<div
-			class="hidden shrink-0 flex-col justify-center gap-1 text-[11px] text-rw-ink-3 2xl:flex"
+			class="hidden shrink-0 flex-col justify-center gap-1 text-2xs text-ink-gray-5 2xl:flex"
 		>
 			<span class="flex items-center gap-1.5"
-				><i class="h-1.5 w-1.5 rounded-full bg-green-500" />Published</span
+				><i class="size-1.5 rounded-full bg-surface-green-7" />Published</span
 			>
 			<span class="flex items-center gap-1.5"
-				><i class="h-1.5 w-1.5 rounded-full bg-rw-accent" />Planned</span
+				><i class="size-1.5 rounded-full bg-surface-blue-7" />Planned</span
 			>
 			<span class="flex items-center gap-1.5"
-				><i class="h-1.5 w-1.5 rounded-full bg-rw-ink-3" />Not planned</span
+				><i class="size-1.5 rounded-full bg-surface-gray-5" />Not planned</span
 			>
 		</div>
 	</div>
