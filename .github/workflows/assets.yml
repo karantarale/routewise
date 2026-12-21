@@ -1,0 +1,27 @@
+# Copyright (c) 2026, Karan and contributors
+# For license information, please see license.txt
+
+# Prebuilt assets for one commit, run by hand. Use it for a release that has no assets yet.
+# The release workflow builds them for each new release on its own.
+# Run it on version-16, so the archive goes to the assets-version-16 release.
+name: Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit to build, such as the commit of a release. Empty builds the branch head.
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    uses: frappe/pilot/.github/workflows/app-assets.yml@develop
+    permissions:
+      contents: write
+    with:
+      ref: ${{ inputs.ref }}
