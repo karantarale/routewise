@@ -27,6 +27,8 @@ const shell = computed(() => boot.isStaff && !isTech.value);
 
 const places = [
 	{ label: "Dispatch", icon: "lucide-route", route: "/dispatch" },
+	{ label: "Service jobs", short: "Jobs", icon: "lucide-wrench", route: "/jobs" },
+	{ label: "Technicians", icon: "lucide-users", route: "/technicians" },
 	{ label: "Insights", icon: "lucide-chart-column", route: "/insights" },
 ];
 const isActive = (p) => route.path.startsWith(p);
@@ -150,7 +152,7 @@ const menu = computed(() => [
 						<MobileNavItem
 							v-for="p in places"
 							:key="p.route"
-							:label="p.label"
+							:label="p.short || p.label"
 							:icon="p.icon"
 							:active="isActive(p.route)"
 							@click="router.push(p.route)"
