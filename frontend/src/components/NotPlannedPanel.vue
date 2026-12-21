@@ -64,7 +64,9 @@ const meta = (n) =>
 						:data-job="n.job"
 						data-handle
 						class="group flex cursor-pointer items-start gap-2 rounded-4 px-2 py-2"
-						:class="openJob === n.job ? 'bg-surface-gray-3' : 'hover:bg-surface-gray-2'"
+						:class="
+							openJob === n.job ? 'bg-surface-gray-3' : 'hover:bg-surface-gray-2'
+						"
 						:title="readonly ? '' : 'Drag onto a technician'"
 						@click="emit('open-job', n.job)"
 					>
@@ -84,8 +86,12 @@ const meta = (n) =>
 									job(n).customer_name || n.job
 								}}</span>
 							</div>
-							<div class="mt-0.5 truncate text-sm text-ink-gray-5">{{ meta(n) }}</div>
-							<p v-if="n.detail" class="mt-1 text-p-sm text-ink-gray-6">{{ n.detail }}</p>
+							<div class="mt-0.5 truncate text-sm text-ink-gray-5">
+								{{ meta(n) }}
+							</div>
+							<p v-if="n.detail" class="mt-1 text-p-sm text-ink-gray-6">
+								{{ n.detail }}
+							</p>
 							<div
 								v-if="(n.hint_technician && !readonly) || n.reason === 'NO_PIN'"
 								class="mt-1.5 flex flex-wrap gap-1.5"

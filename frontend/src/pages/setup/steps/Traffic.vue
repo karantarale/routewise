@@ -209,7 +209,12 @@ const input = "form-input";
 					for="step"
 					hint="HERE is asked once per step. Smaller is more exact and uses more of your transactions."
 				>
-					<select id="step" v-model="form.step" :class="input" class="form-select w-full">
+					<select
+						id="step"
+						v-model="form.step"
+						:class="input"
+						class="form-select w-full"
+					>
 						<option value="30">30 minutes</option>
 						<option value="60">60 minutes</option>
 						<option value="120">120 minutes</option>
@@ -227,8 +232,9 @@ const input = "form-input";
 			</div>
 			<p v-if="result && !result.ok" class="text-sm text-ink-red-5">{{ result.message }}</p>
 			<p v-else-if="result?.ok" class="flex items-center gap-1.5 text-sm text-ink-green-6">
-				<span class="lucide-check size-4 shrink-0" aria-hidden="true" /> Got typical traffic for {{ result.periods.length }} periods
-				({{ result.requests }} {{ provider }} requests).
+				<span class="lucide-check size-4 shrink-0" aria-hidden="true" /> Got typical
+				traffic for {{ result.periods.length }} periods ({{ result.requests }}
+				{{ provider }} requests).
 			</p>
 			<p v-else-if="updatedOn" class="text-xs text-ink-gray-5">
 				Last updated {{ when(updatedOn) }}. RouteWise updates it again on the 1st of each
@@ -241,7 +247,8 @@ const input = "form-input";
 
 		<template v-if="form.mode !== 'Off'">
 			<label class="flex items-center gap-2 text-sm"
-				><input class="form-checkbox" v-model="form.weekdays" type="checkbox" /> Weekdays only
+				><input class="form-checkbox" v-model="form.weekdays" type="checkbox" /> Weekdays
+				only
 				<span class="text-xs text-ink-gray-5"
 					>(weekends are planned at free flow)</span
 				></label

@@ -182,7 +182,10 @@ async function copyTrackingLink() {
 						icon-right="lucide-chevron-down"
 					/>
 				</Dropdown>
-				<Tooltip v-if="tech && !readonly" :text="stop?.locked ? 'Unlock' : 'Lock: re-plan keeps it'">
+				<Tooltip
+					v-if="tech && !readonly"
+					:text="stop?.locked ? 'Unlock' : 'Lock: re-plan keeps it'"
+				>
 					<Button
 						variant="subtle"
 						:icon="stop?.locked ? 'lucide-lock' : 'lucide-lock-open'"

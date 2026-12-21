@@ -1,13 +1,5 @@
 <script setup>
-import {
-	Breadcrumbs,
-	Button,
-	Dialog,
-	Dropdown,
-	PageHeader,
-	TextInput,
-	Tooltip,
-} from "frappe-ui";
+import { Breadcrumbs, Button, Dialog, Dropdown, PageHeader, TextInput, Tooltip } from "frappe-ui";
 import { computed, nextTick, ref } from "vue";
 import { fmtDay } from "@/lib/time";
 
@@ -277,7 +269,10 @@ const more = computed(() => {
 				/>
 			</Dropdown>
 			<Button v-if="busy" label="Cancel" @click="emit('cancel')" />
-			<Tooltip v-else-if="!hasRoutes" :text="noJobs ? 'Add a job for this day first' : 'Plan the day (P)'">
+			<Tooltip
+				v-else-if="!hasRoutes"
+				:text="noJobs ? 'Add a job for this day first' : 'Plan the day (P)'"
+			>
 				<Button
 					variant="solid"
 					theme="gray"

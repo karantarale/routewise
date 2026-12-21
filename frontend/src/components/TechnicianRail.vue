@@ -69,7 +69,9 @@ const count = (tech) => {
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="flex items-center gap-2">
-						<span class="truncate text-base-medium text-ink-gray-9">{{ name(t) }}</span>
+						<span class="truncate text-base-medium text-ink-gray-9">{{
+							name(t)
+						}}</span>
 						<Badge
 							v-if="byTech[t.name]?.overtime_min"
 							theme="red"
@@ -78,9 +80,15 @@ const count = (tech) => {
 							:label="`+${fmtDuration(byTech[t.name].overtime_min)}`"
 							class="ml-auto shrink-0"
 						/>
-						<span v-else class="ml-auto shrink-0 text-xs tabular-nums text-ink-gray-5">{{
-							byTech[t.name] ? `${Math.round(load(t.name) * 100)}%` : count(t.name)
-						}}</span>
+						<span
+							v-else
+							class="ml-auto shrink-0 text-xs tabular-nums text-ink-gray-5"
+							>{{
+								byTech[t.name]
+									? `${Math.round(load(t.name) * 100)}%`
+									: count(t.name)
+							}}</span
+						>
 					</span>
 					<template v-if="byTech[t.name]">
 						<span class="mt-0.5 block truncate text-xs tabular-nums text-ink-gray-5"
@@ -100,7 +108,10 @@ const count = (tech) => {
 						>
 							<span
 								class="h-full"
-								:style="{ width: within(load(t.name)), background: colors[t.name] }"
+								:style="{
+									width: within(load(t.name)),
+									background: colors[t.name],
+								}"
 							/>
 							<span
 								v-if="load(t.name) > 1"
@@ -142,11 +153,18 @@ const count = (tech) => {
 						:style="
 							finished(s)
 								? {}
-								: { background: colors[t.name], color: textOn(colors[t.name] || '#0072B2') }
+								: {
+										background: colors[t.name],
+										color: textOn(colors[t.name] || '#0072B2'),
+								  }
 						"
 						title="Drag to move"
 					>
-						<span v-if="s.done_status === 'Done'" class="lucide-check size-3" aria-hidden="true" />
+						<span
+							v-if="s.done_status === 'Done'"
+							class="lucide-check size-3"
+							aria-hidden="true"
+						/>
 						<span
 							v-else-if="s.done_status === 'Could not do'"
 							class="lucide-x size-3"
@@ -179,7 +197,10 @@ const count = (tech) => {
 					>
 					<span class="grid place-items-center">
 						<Tooltip v-if="s.warnings" text="Misses its time window">
-							<span class="lucide-triangle-alert size-3.5 text-ink-amber-6" aria-hidden="true" />
+							<span
+								class="lucide-triangle-alert size-3.5 text-ink-amber-6"
+								aria-hidden="true"
+							/>
 						</Tooltip>
 						<Button
 							v-else

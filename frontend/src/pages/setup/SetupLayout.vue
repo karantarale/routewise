@@ -55,18 +55,21 @@ provide("nav", { next, back, go, index });
 
 <template>
 	<PageHeader>
-		<Breadcrumbs :items="[{ label: 'Guided setup', route: '/setup' }, { label: current.label }]" />
+		<Breadcrumbs
+			:items="[{ label: 'Guided setup', route: '/setup' }, { label: current.label }]"
+		/>
 		<span class="ml-auto flex items-center gap-2 text-sm tabular-nums text-ink-gray-5">
 			<span v-if="state.saving" class="flex items-center gap-1.5"
-				><span class="lucide-loader-circle size-3.5 animate-spin" aria-hidden="true" />Saving</span
+				><span
+					class="lucide-loader-circle size-3.5 animate-spin"
+					aria-hidden="true"
+				/>Saving</span
 			>
 			Step {{ index + 1 }} of {{ STEPS.length }}
 		</span>
 	</PageHeader>
 
-	<div
-		class="grid h-full min-h-0 grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)_minmax(0,36%)]"
-	>
+	<div class="grid h-full min-h-0 grid-cols-1 lg:grid-cols-[16rem_minmax(0,1fr)_minmax(0,36%)]">
 		<nav
 			class="hidden overflow-y-auto border-r border-outline-gray-1 p-2 pb-10 lg:block"
 			aria-label="Setup steps"
@@ -75,7 +78,9 @@ provide("nav", { next, back, go, index });
 				<li v-for="(s, i) in STEPS" :key="s.id">
 					<button
 						class="flex w-full items-start gap-2.5 rounded-4 px-2 py-1.5 text-left transition-colors"
-						:class="s.id === current.id ? 'bg-surface-gray-3' : 'hover:bg-surface-gray-2'"
+						:class="
+							s.id === current.id ? 'bg-surface-gray-3' : 'hover:bg-surface-gray-2'
+						"
 						:aria-current="s.id === current.id ? 'step' : undefined"
 						@click="go(s.id)"
 					>
@@ -104,14 +109,18 @@ provide("nav", { next, back, go, index });
 						<span class="min-w-0 flex-1">
 							<span
 								class="block text-base"
-								:class="s.id === current.id ? 'text-ink-gray-9' : 'text-ink-gray-7'"
+								:class="
+									s.id === current.id ? 'text-ink-gray-9' : 'text-ink-gray-7'
+								"
 								>{{ s.label }}</span
 							>
 							<span
 								v-if="status[s.id].summary"
 								class="mt-0.5 block truncate text-xs"
 								:class="
-									status[s.id].state === 'warn' ? 'text-ink-amber-6' : 'text-ink-gray-5'
+									status[s.id].state === 'warn'
+										? 'text-ink-amber-6'
+										: 'text-ink-gray-5'
 								"
 								:title="status[s.id].summary"
 								>{{ status[s.id].summary }}</span

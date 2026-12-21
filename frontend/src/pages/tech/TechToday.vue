@@ -228,9 +228,11 @@ const statusText = {
 		:title="dayLabel"
 		:subtitle="
 			state.route && dayLabel === 'Today'
-				? `${fmtDay(state.route.date, { weekday: 'short', day: 'numeric', month: 'short' })} · ${
-						boot.fullname || ''
-				  }`
+				? `${fmtDay(state.route.date, {
+						weekday: 'short',
+						day: 'numeric',
+						month: 'short',
+				  })} · ${boot.fullname || ''}`
 				: boot.fullname
 		"
 	>
@@ -314,7 +316,10 @@ const statusText = {
 			<div class="h-20 animate-pulse rounded-5 bg-surface-gray-2" />
 			<div class="h-32 animate-pulse rounded-5 bg-surface-gray-2" />
 		</div>
-		<div v-else-if="!state.route" class="flex flex-col items-center gap-3 px-6 py-20 text-center">
+		<div
+			v-else-if="!state.route"
+			class="flex flex-col items-center gap-3 px-6 py-20 text-center"
+		>
 			<div class="rounded-full bg-surface-gray-2 p-3 text-ink-gray-5">
 				<span class="lucide-calendar-off size-6" aria-hidden="true" />
 			</div>
@@ -360,12 +365,15 @@ const statusText = {
 								>{{ jobStops.indexOf(next) + 1 }}</span
 							>
 							<div class="min-w-0 flex-1">
-								<div class="text-lg-semibold text-ink-gray-9">{{ label(next) }}</div>
+								<div class="text-lg-semibold text-ink-gray-9">
+									{{ label(next) }}
+								</div>
 								<div class="mt-1 text-sm text-ink-gray-5">
 									{{ next.job?.address_text }}
 								</div>
 								<div class="mt-0.5 text-sm tabular-nums text-ink-gray-5">
-									{{ fmtDuration(next.drive_min) }} drive · {{ fmtDist(next.km) }}
+									{{ fmtDuration(next.drive_min) }} drive ·
+									{{ fmtDist(next.km) }}
 									<template v-if="next.job?.window_from">
 										· window {{ fmtTime(next.job.window_from) }}–{{
 											fmtTime(next.job.window_to)
@@ -472,7 +480,9 @@ const statusText = {
 								<span class="min-w-0 flex-1">
 									<span
 										class="block truncate text-base"
-										:class="finished(s) ? 'text-ink-gray-5' : 'text-ink-gray-8'"
+										:class="
+											finished(s) ? 'text-ink-gray-5' : 'text-ink-gray-8'
+										"
 										>{{ label(s) }}</span
 									>
 									<span class="mt-0.5 block truncate text-sm text-ink-gray-5">{{

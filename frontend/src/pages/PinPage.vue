@@ -51,7 +51,9 @@ async function save() {
 
 <template>
 	<PageHeader>
-		<Breadcrumbs :items="[{ label: 'Map pin' }, { label: info?.label || route.query.name || '' }]" />
+		<Breadcrumbs
+			:items="[{ label: 'Map pin' }, { label: info?.label || route.query.name || '' }]"
+		/>
 		<Button
 			variant="solid"
 			theme="gray"

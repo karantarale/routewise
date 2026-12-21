@@ -36,7 +36,10 @@ function pick(r) {
 
 <template>
 	<div class="relative">
-		<span class="lucide-search size-3.5 shrink-0 pointer-events-none absolute left-2 top-[7px] text-ink-gray-5" aria-hidden="true" />
+		<span
+			class="lucide-search size-3.5 shrink-0 pointer-events-none absolute left-2 top-[7px] text-ink-gray-5"
+			aria-hidden="true"
+		/>
 		<input
 			v-model="q"
 			type="search"

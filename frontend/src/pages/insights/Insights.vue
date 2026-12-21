@@ -13,7 +13,14 @@ const RANGES = [
 	{ value: "30", label: "30 days" },
 	{ value: "90", label: "90 days" },
 ];
-const state = reactive({ days: "30", depot: "", depots: [], data: null, loading: true, error: "" });
+const state = reactive({
+	days: "30",
+	depot: "",
+	depots: [],
+	data: null,
+	loading: true,
+	error: "",
+});
 
 onMounted(async () => {
 	state.depots = await call("routewise.api.board.depots", {}, { get: true }).catch(() => []);
@@ -53,7 +60,11 @@ const tiles = computed(() => {
 	const t = totals.value;
 	if (!t) return [];
 	return [
-		{ label: "Jobs done", value: `${t.done}`, note: `of ${t.jobs} · ${pct(t.completion_pct)}` },
+		{
+			label: "Jobs done",
+			value: `${t.done}`,
+			note: `of ${t.jobs} · ${pct(t.completion_pct)}`,
+		},
 		{
 			label: "On time",
 			value: pct(t.on_time_pct),
@@ -180,14 +191,21 @@ const empty = computed(() => !state.loading && !state.error && !totals.value?.jo
 						>
 							{{ t.value }}
 						</dd>
-						<dd class="mt-1 truncate text-xs tabular-nums text-ink-gray-5">{{ t.note }}</dd>
+						<dd class="mt-1 truncate text-xs tabular-nums text-ink-gray-5">
+							{{ t.note }}
+						</dd>
 					</div>
 				</dl>
 
 				<section class="rounded-5 border border-outline-gray-1 p-4">
 					<h2 class="text-base-semibold text-ink-gray-8">Jobs per day</h2>
 					<div class="mt-2 h-64">
-						<BarChart :data="days" x="day" :y="['Done', 'Could not do', 'Open']" stacked />
+						<BarChart
+							:data="days"
+							x="day"
+							:y="['Done', 'Could not do', 'Open']"
+							stacked
+						/>
 					</div>
 				</section>
 
@@ -203,12 +221,18 @@ const empty = computed(() => !state.loading && !state.error && !totals.value?.jo
 					<List :columns="columns" :row-height="44">
 						<ListHeader>
 							<ListHeaderCell>Technician</ListHeaderCell>
-							<ListHeaderCell class="justify-end max-md:hidden">Routes</ListHeaderCell>
+							<ListHeaderCell class="justify-end max-md:hidden"
+								>Routes</ListHeaderCell
+							>
 							<ListHeaderCell class="justify-end">Jobs</ListHeaderCell>
 							<ListHeaderCell class="justify-end max-md:hidden">Done</ListHeaderCell>
-							<ListHeaderCell class="justify-end max-md:hidden">Could not do</ListHeaderCell>
+							<ListHeaderCell class="justify-end max-md:hidden"
+								>Could not do</ListHeaderCell
+							>
 							<ListHeaderCell class="justify-end">On time</ListHeaderCell>
-							<ListHeaderCell class="justify-end max-md:hidden">Driving</ListHeaderCell>
+							<ListHeaderCell class="justify-end max-md:hidden"
+								>Driving</ListHeaderCell
+							>
 							<ListHeaderCell class="justify-end max-md:hidden">{{
 								boot.units === "mi" ? "Miles" : "Km"
 							}}</ListHeaderCell>

@@ -82,7 +82,11 @@ async function next() {
 					aria-label="New skill"
 					class="form-input flex-1"
 				/>
-				<button class="inline-flex h-7 items-center rounded-4 bg-surface-gray-2 px-2.5 text-base text-ink-gray-8 transition-colors hover:bg-surface-gray-3">Add</button>
+				<button
+					class="inline-flex h-7 items-center rounded-4 bg-surface-gray-2 px-2.5 text-base text-ink-gray-8 transition-colors hover:bg-surface-gray-3"
+				>
+					Add
+				</button>
 			</form>
 		</div>
 		<p class="text-xs text-ink-gray-5">

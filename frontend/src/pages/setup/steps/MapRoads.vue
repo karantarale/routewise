@@ -159,7 +159,10 @@ const hasTool = computed(() => form.road_engine !== "Estimates only");
 						? 'bg-surface-amber-7'
 						: 'bg-surface-gray-5'
 				"
-				><span class="size-3.5" :class="health === 'bad' ? 'lucide-triangle-alert' : 'lucide-check'" aria-hidden="true"
+				><span
+					class="size-3.5"
+					:class="health === 'bad' ? 'lucide-triangle-alert' : 'lucide-check'"
+					aria-hidden="true"
 			/></span>
 			<div class="min-w-0 text-sm">
 				<div class="font-medium text-ink-gray-9">{{ savedEngine }} is set up</div>
@@ -280,9 +283,14 @@ const hasTool = computed(() => form.road_engine !== "Estimates only");
 				/>
 			</Field>
 			<label class="flex items-start gap-2 text-sm"
-				><input v-model="form.google_draw_routes" type="checkbox" class="form-checkbox mt-1" />
+				><input
+					v-model="form.google_draw_routes"
+					type="checkbox"
+					class="form-checkbox mt-1"
+				/>
 				<span
-					>Draw Google's route lines on the map<span class="block text-xs text-ink-gray-5"
+					>Draw Google's route lines on the map<span
+						class="block text-xs text-ink-gray-5"
 						>Off (recommended): lines are straight and only the times come from Google.
 						On: Google's lines are drawn with a "Route lines © Google" label. Check
 						that this fits Google's terms for maps that are not Google maps.</span
@@ -380,8 +388,8 @@ docker run -d -p 127.0.0.1:5000:5000 -v $PWD:/data ghcr.io/project-osrm/osrm-bac
 					{{ testing ? "Testing…" : "Test roads" }}
 				</button>
 				<p v-if="test?.ok" class="flex items-center gap-1.5 text-sm text-ink-green-6">
-					<span class="lucide-check size-4 shrink-0" aria-hidden="true" /> Road route found: {{ test.minutes }} min,
-					{{ test.km }} km. See the map.
+					<span class="lucide-check size-4 shrink-0" aria-hidden="true" /> Road route
+					found: {{ test.minutes }} min, {{ test.km }} km. See the map.
 				</p>
 				<p v-else-if="test" class="text-sm text-ink-red-5">{{ test.message }}</p>
 				<p
@@ -459,11 +467,7 @@ docker run -d -p 127.0.0.1:5000:5000 -v $PWD:/data ghcr.io/project-osrm/osrm-bac
 			</Field>
 			<div class="grid grid-cols-2 gap-3">
 				<Field label="Map type" for="mtype"
-					><select
-						id="mtype"
-						v-model="form.google_map_type"
-						class="form-select w-full"
-					>
+					><select id="mtype" v-model="form.google_map_type" class="form-select w-full">
 						<option value="roadmap">Roadmap</option>
 						<option value="satellite">Satellite</option>
 						<option value="hybrid">Hybrid</option>
@@ -499,7 +503,8 @@ docker run -d -p 127.0.0.1:5000:5000 -v $PWD:/data ghcr.io/project-osrm/osrm-bac
 					{{ mapTesting ? "Testing…" : "Test map" }}
 				</button>
 				<p v-if="mapTest?.ok" class="flex items-center gap-1.5 text-sm text-ink-green-6">
-					<span class="lucide-check size-4 shrink-0" aria-hidden="true" /> Google's map loads from this browser.
+					<span class="lucide-check size-4 shrink-0" aria-hidden="true" /> Google's map
+					loads from this browser.
 				</p>
 				<p v-else-if="mapTest" class="text-sm text-ink-red-5">{{ mapTest.message }}</p>
 			</div>

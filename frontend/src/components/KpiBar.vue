@@ -53,13 +53,17 @@ const status = computed(() => {
 				</div>
 				<div class="px-3 py-2 sm:px-5">
 					<dt class="text-xs text-ink-gray-5">Driving</dt>
-					<dd class="mt-0.5 whitespace-nowrap text-lg-semibold tabular-nums text-ink-gray-9">
+					<dd
+						class="mt-0.5 whitespace-nowrap text-lg-semibold tabular-nums text-ink-gray-9"
+					>
 						{{ fmtDuration(plan.drive_min) }}
 					</dd>
 				</div>
 				<div class="px-3 py-2 sm:px-5">
 					<dt class="text-xs text-ink-gray-5">Distance</dt>
-					<dd class="mt-0.5 whitespace-nowrap text-lg-semibold tabular-nums text-ink-gray-9">
+					<dd
+						class="mt-0.5 whitespace-nowrap text-lg-semibold tabular-nums text-ink-gray-9"
+					>
 						{{ fmtDist(plan.drive_km) }}
 					</dd>
 				</div>
@@ -91,7 +95,12 @@ const status = computed(() => {
 					v-if="traffic.length"
 					text="Drives are slower at the rush hours set in Settings, Traffic"
 				>
-					<Badge label="Rush-hour traffic" theme="amber" variant="subtle" class="max-lg:hidden" />
+					<Badge
+						label="Rush-hour traffic"
+						theme="amber"
+						variant="subtle"
+						class="max-lg:hidden"
+					/>
 				</Tooltip>
 				<span
 					v-if="plan.road_source"

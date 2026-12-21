@@ -48,7 +48,10 @@ const fix = (c) => (c.fix.startsWith("/") ? c.fix : null);
 				<span
 					class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-white"
 					:class="c.status === 'ok' ? 'bg-surface-green-7' : 'bg-surface-amber-7'"
-					><span class="size-3" :class="c.status === 'ok' ? 'lucide-check' : 'lucide-triangle-alert'" aria-hidden="true"
+					><span
+						class="size-3"
+						:class="c.status === 'ok' ? 'lucide-check' : 'lucide-triangle-alert'"
+						aria-hidden="true"
 				/></span>
 				<span class="min-w-0 flex-1"
 					><span class="block text-sm font-medium">{{ c.label }}</span

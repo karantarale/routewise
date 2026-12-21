@@ -203,8 +203,7 @@ const scrubOn = computed({
 	get: () => state.scrubSec != null,
 	set: (on) => (state.scrubSec = on ? toSec("10:00") : null),
 });
-const openNewJob = () =>
-	window.open(`/desk/service-job/new?job_date=${state.date}`, "_blank");
+const openNewJob = () => window.open(`/desk/service-job/new?job_date=${state.date}`, "_blank");
 const SHORTCUTS = [
 	["←  →", "Previous or next day"],
 	["/", "Search jobs"],
@@ -447,8 +446,10 @@ const SHORTCUTS = [
 					class="glass absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs text-ink-gray-7"
 					role="status"
 				>
-					<span class="size-1.5 rounded-full bg-surface-amber-7" aria-hidden="true" />Live
-					updates paused
+					<span
+						class="size-1.5 rounded-full bg-surface-amber-7"
+						aria-hidden="true"
+					/>Live updates paused
 				</div>
 
 				<Transition name="fade">
@@ -515,7 +516,8 @@ const SHORTCUTS = [
 					><i class="inline-block h-2 w-3.5 rounded-sm bg-surface-red-3" />Overtime</span
 				>
 				<span v-if="state.traffic.length" class="flex items-center gap-1.5"
-					><i class="inline-block h-2 w-3.5 rounded-sm bg-surface-amber-2" />Rush hour</span
+					><i class="inline-block h-2 w-3.5 rounded-sm bg-surface-amber-2" />Rush
+					hour</span
 				>
 				<Tooltip :text="tallTimeline ? 'Smaller' : 'Taller'">
 					<Button

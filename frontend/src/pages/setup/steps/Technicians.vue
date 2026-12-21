@@ -85,7 +85,9 @@ const input = "form-input w-full";
 			<h3 class="mb-2 text-sm font-semibold">Already added ({{ existing.length }})</h3>
 			<div class="max-h-72 overflow-y-auto rounded-6 border border-outline-gray-2">
 				<table class="w-full text-sm">
-					<thead class="sticky top-0 bg-surface-gray-2 text-left text-xs text-ink-gray-5">
+					<thead
+						class="sticky top-0 bg-surface-gray-2 text-left text-xs text-ink-gray-5"
+					>
 						<tr>
 							<th class="px-3 py-1.5 font-medium">Name</th>
 							<th class="px-3 py-1.5 font-medium">Depot</th>
@@ -94,10 +96,16 @@ const input = "form-input w-full";
 						</tr>
 					</thead>
 					<tbody>
-						<tr v-for="t in existing" :key="t.name" class="border-t border-outline-gray-2">
+						<tr
+							v-for="t in existing"
+							:key="t.name"
+							class="border-t border-outline-gray-2"
+						>
 							<td class="px-3 py-1.5">{{ t.technician_name || t.name }}</td>
 							<td class="px-3 py-1.5 text-ink-gray-7">{{ t.depot || "–" }}</td>
-							<td class="px-3 py-1.5 text-ink-gray-7">{{ t.vehicle_type || "–" }}</td>
+							<td class="px-3 py-1.5 text-ink-gray-7">
+								{{ t.vehicle_type || "–" }}
+							</td>
 							<td class="px-3 py-1.5">
 								<span v-if="t.user" class="text-ink-green-6">Yes</span
 								><span v-else class="text-ink-gray-5">No</span>
@@ -186,7 +194,10 @@ const input = "form-input w-full";
 					class="text-xs text-ink-gray-5 hover:text-ink-red-5"
 					@click="rows.splice(i, 1)"
 				>
-					<span class="lucide-trash-2 size-3 shrink-0 mr-1 inline" aria-hidden="true" />Remove
+					<span
+						class="lucide-trash-2 size-3 shrink-0 mr-1 inline"
+						aria-hidden="true"
+					/>Remove
 				</button>
 			</article>
 		</div>
@@ -194,7 +205,8 @@ const input = "form-input w-full";
 			class="inline-flex h-8 items-center rounded-4 border border-dashed border-outline-gray-3 px-3 text-base text-ink-gray-7 transition-colors hover:bg-surface-gray-2"
 			@click="rows.push(blank())"
 		>
-			<span class="lucide-plus size-3.5 shrink-0 mr-1 inline" aria-hidden="true" />Add a technician
+			<span class="lucide-plus size-3.5 shrink-0 mr-1 inline" aria-hidden="true" />Add a
+			technician
 		</button>
 		<p class="text-xs text-ink-gray-5">
 			Home addresses can be added later on each technician in Desk. Until then, the depot is

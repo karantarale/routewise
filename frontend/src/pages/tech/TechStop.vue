@@ -131,9 +131,13 @@ async function sendLate(min) {
 		<div v-else class="px-4 pb-6 pt-4">
 			<div class="flex items-center gap-2">
 				<Badge :label="status" :theme="statusTheme(status)" variant="subtle" />
-				<span v-if="late" class="text-sm text-ink-amber-6">Running {{ late }} min late</span>
+				<span v-if="late" class="text-sm text-ink-amber-6"
+					>Running {{ late }} min late</span
+				>
 			</div>
-			<p v-if="job.description" class="mt-3 text-p-base text-ink-gray-8">{{ job.description }}</p>
+			<p v-if="job.description" class="mt-3 text-p-base text-ink-gray-8">
+				{{ job.description }}
+			</p>
 
 			<dl
 				class="mt-4 grid grid-cols-[5.5rem_minmax(0,1fr)] rounded-5 bg-surface-elevation-1 px-4 py-1 shadow-sm"
@@ -142,7 +146,9 @@ async function sendLate(min) {
 				<dd class="flex min-h-10 items-center text-base tabular-nums text-ink-gray-8">
 					{{ fmtTime(stop.arrive)
 					}}<template v-if="job.window_from">
-						· window {{ fmtTime(job.window_from) }}–{{ fmtTime(job.window_to) }}</template
+						· window {{ fmtTime(job.window_from) }}–{{
+							fmtTime(job.window_to)
+						}}</template
 					>
 				</dd>
 				<dt class="flex min-h-10 items-center text-base text-ink-gray-5">Duration</dt>
@@ -155,7 +161,9 @@ async function sendLate(min) {
 				</dd>
 				<template v-if="job.priority">
 					<dt class="flex min-h-10 items-center text-base text-ink-gray-5">Priority</dt>
-					<dd class="flex min-h-10 items-center"><PriorityLabel :priority="job.priority" /></dd>
+					<dd class="flex min-h-10 items-center">
+						<PriorityLabel :priority="job.priority" />
+					</dd>
 				</template>
 			</dl>
 
@@ -176,15 +184,17 @@ async function sendLate(min) {
 					label="Directions"
 					@click="router.push(`/tech/directions/${stop.seq}`)"
 				/>
-				<div class="col-span-2"><Dropdown :options="lateOptions" class="w-full">
-					<Button
-						size="lg"
-						variant="subtle"
-						icon-left="lucide-clock-alert"
-						:label="late ? `Running ${late} min late` : 'Running late'"
-						class="w-full"
-					/>
-				</Dropdown></div>
+				<div class="col-span-2">
+					<Dropdown :options="lateOptions" class="w-full">
+						<Button
+							size="lg"
+							variant="subtle"
+							icon-left="lucide-clock-alert"
+							:label="late ? `Running ${late} min late` : 'Running late'"
+							class="w-full"
+						/>
+					</Dropdown>
+				</div>
 			</div>
 
 			<section class="mt-6">
@@ -230,7 +240,9 @@ async function sendLate(min) {
 					>
 						<span
 							class="size-5"
-							:class="signature || proof.signed ? 'lucide-check' : 'lucide-signature'"
+							:class="
+								signature || proof.signed ? 'lucide-check' : 'lucide-signature'
+							"
 							aria-hidden="true"
 						/>
 						{{ signature || proof.signed ? "Signed" : "Signature" }}
@@ -246,7 +258,9 @@ async function sendLate(min) {
 						aria-label="Name of the person who signs"
 					/>
 					<SignaturePad @change="(d) => (signature = d)" />
-					<p class="text-xs text-ink-gray-5">The signature is saved when you tap Done.</p>
+					<p class="text-xs text-ink-gray-5">
+						The signature is saved when you tap Done.
+					</p>
 				</div>
 			</section>
 
@@ -306,7 +320,11 @@ async function sendLate(min) {
 				>
 					<span
 						class="size-4 shrink-0"
-						:class="reason === r ? 'lucide-circle-dot text-ink-gray-9' : 'lucide-circle text-ink-gray-4'"
+						:class="
+							reason === r
+								? 'lucide-circle-dot text-ink-gray-9'
+								: 'lucide-circle text-ink-gray-4'
+						"
 						aria-hidden="true"
 					/>
 					{{ r }}

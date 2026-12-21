@@ -28,11 +28,7 @@ async function next() {
 	>
 		<div class="grid gap-4 sm:grid-cols-2">
 			<Field label="Company" for="company">
-				<select
-					id="company"
-					v-model="form.company"
-					class="form-select w-full"
-				>
+				<select id="company" v-model="form.company" class="form-select w-full">
 					<option v-for="c in state.data.companies" :key="c" :value="c">{{ c }}</option>
 				</select>
 			</Field>
@@ -49,21 +45,13 @@ async function next() {
 				/>
 			</Field>
 			<Field label="Distance units" for="units">
-				<select
-					id="units"
-					v-model="form.units"
-					class="form-select w-full"
-				>
+				<select id="units" v-model="form.units" class="form-select w-full">
 					<option>km</option>
 					<option>mi</option>
 				</select>
 			</Field>
 			<Field label="Time format" for="tf">
-				<select
-					id="tf"
-					v-model="form.time_format"
-					class="form-select w-full"
-				>
+				<select id="tf" v-model="form.time_format" class="form-select w-full">
 					<option>24 h</option>
 					<option>12 h</option>
 				</select>

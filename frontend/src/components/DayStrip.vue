@@ -111,7 +111,9 @@ const label = (d) =>
 				class="flex min-w-0 flex-col items-center gap-1 rounded-4 px-1 py-1.5 transition-colors"
 				:class="[
 					d.date === current ? 'bg-surface-gray-3' : 'hover:bg-surface-gray-2',
-					d.holiday || (weekend(d.date) && !d.jobs) ? 'text-ink-gray-4' : 'text-ink-gray-8',
+					d.holiday || (weekend(d.date) && !d.jobs)
+						? 'text-ink-gray-4'
+						: 'text-ink-gray-8',
 				]"
 				@click="emit('pick', d.date)"
 			>
@@ -150,7 +152,9 @@ const label = (d) =>
 			</button>
 		</div>
 
-		<div class="hidden shrink-0 flex-col justify-center gap-1 text-2xs text-ink-gray-5 2xl:flex">
+		<div
+			class="hidden shrink-0 flex-col justify-center gap-1 text-2xs text-ink-gray-5 2xl:flex"
+		>
 			<span class="flex items-center gap-1.5"
 				><i class="size-1.5 rounded-full bg-surface-green-7" />Published</span
 			>

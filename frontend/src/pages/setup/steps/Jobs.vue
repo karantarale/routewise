@@ -68,11 +68,7 @@ const options = [
 				that gives these jobs their duration and skills.
 			</p>
 			<label class="mt-3 block text-sm font-medium" for="djt">Default job type</label>
-			<select
-				id="djt"
-				v-model="jobType"
-				class="form-select mt-1 w-full"
-			>
+			<select id="djt" v-model="jobType" class="form-select mt-1 w-full">
 				<option value="">None (60 minutes, no skills)</option>
 				<option v-for="t in jobTypes" :key="t" :value="t">{{ t }}</option>
 			</select>
