@@ -36,23 +36,23 @@ function pick(r) {
 
 <template>
 	<div class="relative">
-		<span class="lucide-search size-3.5 shrink-0 pointer-events-none absolute left-3 top-3 text-ink-gray-5" aria-hidden="true" />
+		<span class="lucide-search size-3.5 shrink-0 pointer-events-none absolute left-2 top-[7px] text-ink-gray-5" aria-hidden="true" />
 		<input
 			v-model="q"
 			type="search"
 			:placeholder="placeholder"
-			class="form-input w-full"
+			class="form-input w-full pl-7"
 			autocomplete="off"
 			aria-label="Address"
 			@input="onInput"
 		/>
 		<ul
 			v-if="results.length"
-			class="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-4 border border-outline-gray-2 bg-surface-base shadow-rw-pop"
+			class="absolute z-20 mt-1 max-h-64 w-full overflow-auto rounded-lg bg-surface-modal p-1.5 shadow-2xl ring-1 ring-black/5"
 		>
 			<li v-for="r in results" :key="r.label + r.lat">
 				<button
-					class="block w-full px-3 py-2 text-left text-sm hover:bg-surface-gray-2"
+					class="block w-full rounded px-2 py-1.5 text-left text-base text-ink-gray-8 hover:bg-surface-gray-3"
 					@click="pick(r)"
 				>
 					{{ r.label }}

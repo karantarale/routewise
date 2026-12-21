@@ -17,7 +17,6 @@ declare module 'vue' {
     DispatchToolbar: typeof import('./src/components/DispatchToolbar.vue')['default']
     DragList: typeof import('./src/components/DragList.vue')['default']
     Field: typeof import('./src/components/Field.vue')['default']
-    Icon: typeof import('./src/components/Icon.vue')['default']
     JobCard: typeof import('./src/components/JobCard.vue')['default']
     KpiBar: typeof import('./src/components/KpiBar.vue')['default']
     NotPlannedPanel: typeof import('./src/components/NotPlannedPanel.vue')['default']

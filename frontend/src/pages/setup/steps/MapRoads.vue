@@ -154,10 +154,10 @@ const hasTool = computed(() => form.road_engine !== "Estimates only");
 				class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-white"
 				:class="
 					health === 'ok'
-						? 'bg-green-700'
+						? 'bg-surface-green-7'
 						: health === 'bad'
 						? 'bg-surface-amber-7'
-						: 'bg-rw-ink-3'
+						: 'bg-surface-gray-5'
 				"
 				><span class="size-3.5" :class="health === 'bad' ? 'lucide-triangle-alert' : 'lucide-check'" aria-hidden="true"
 			/></span>
@@ -317,7 +317,7 @@ const hasTool = computed(() => form.road_engine !== "Estimates only");
 				/>
 			</Field>
 			<pre
-				class="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-4 bg-rw-inverse p-3 text-xs text-rw-inverse-ink"
+				class="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-4 bg-surface-gray-2 p-3 font-mono text-xs text-ink-gray-8"
 			>
 docker run -dt -v $PWD/custom_files:/custom_files -p 127.0.0.1:8902:8002 \
   -e tile_urls=https://download.geofabrik.de/&lt;your-region&gt;-latest.osm.pbf \
@@ -335,7 +335,7 @@ docker run -dt -v $PWD/custom_files:/custom_files -p 127.0.0.1:8902:8002 \
 				/>
 			</Field>
 			<pre
-				class="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-4 bg-rw-inverse p-3 text-xs text-rw-inverse-ink"
+				class="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-4 bg-surface-gray-2 p-3 font-mono text-xs text-ink-gray-8"
 			>
 docker run -t -v $PWD:/data ghcr.io/project-osrm/osrm-backend osrm-extract -p /opt/car.lua /data/region.osm.pbf
 docker run -t -v $PWD:/data ghcr.io/project-osrm/osrm-backend osrm-partition /data/region.osrm

@@ -1,21 +1,32 @@
 <script setup>
-defineProps({ title: String, back: String });
+import { Button } from "frappe-ui";
+import { useRouter } from "vue-router";
+
+defineProps({ title: String, subtitle: String, back: String });
+const router = useRouter();
 </script>
 
 <template>
 	<div class="flex h-full flex-col bg-surface-base pb-[env(safe-area-inset-bottom)]">
 		<header
-			class="flex shrink-0 items-center gap-2 border-b border-outline-gray-2 bg-surface-base px-3 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))]"
+			class="flex min-h-14 shrink-0 items-center gap-2 border-b border-outline-gray-1 px-2 pt-[env(safe-area-inset-top)]"
+			:class="back ? '' : 'pl-4'"
 		>
-			<router-link
+			<Button
 				v-if="back"
-				:to="back"
-				class="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-gray-2"
+				variant="ghost"
+				size="lg"
+				icon="lucide-chevron-left"
 				aria-label="Back"
-				><span class="lucide-chevron-left size-5 shrink-0" aria-hidden="true" /></router-link>
-			<h1 class="min-w-0 flex-1 truncate text-base font-semibold">{{ title }}</h1>
+				@click="router.push(back)"
+			/>
+			<div class="min-w-0 flex-1 py-2">
+				<h1 class="truncate text-lg-semibold text-ink-gray-9">{{ title }}</h1>
+				<p v-if="subtitle" class="truncate text-xs text-ink-gray-5">{{ subtitle }}</p>
+			</div>
 			<slot name="actions" />
 		</header>
-		<div class="min-h-0 flex-1 overflow-y-auto"><slot /></div>
+		<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain"><slot /></div>
+		<slot name="footer" />
 	</div>
 </template>

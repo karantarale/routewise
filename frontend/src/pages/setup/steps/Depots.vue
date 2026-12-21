@@ -73,7 +73,7 @@ async function next() {
 				class="flex items-center gap-2 px-3 py-2 text-sm"
 			>
 				<span
-					class="grid h-5 w-5 place-items-center rounded-1 bg-rw-inverse text-xs text-rw-inverse-ink"
+					class="grid h-5 w-5 place-items-center rounded-full bg-surface-gray-7 text-xs text-ink-white"
 					>D</span
 				>{{ d.name
 				}}<span class="ml-auto text-xs text-ink-gray-5"

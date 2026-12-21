@@ -1,5 +1,5 @@
 <script setup>
-import { toast } from "frappe-ui";
+import { Breadcrumbs, Button, PageHeader, toast } from "frappe-ui";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import AddressSearch from "@/components/AddressSearch.vue";
@@ -50,35 +50,39 @@ async function save() {
 </script>
 
 <template>
-	<div class="flex h-dvh flex-col bg-surface-base">
-		<header
-			class="flex flex-wrap items-center gap-3 border-b border-outline-gray-2 bg-surface-base px-4 py-3"
-		>
-			<div class="min-w-0">
-				<h1 class="text-base font-semibold">Set map pin</h1>
-				<p class="truncate text-xs text-ink-gray-5">{{ info?.label || route.query.name }}</p>
+	<PageHeader>
+		<Breadcrumbs :items="[{ label: 'Map pin' }, { label: info?.label || route.query.name || '' }]" />
+		<Button
+			variant="solid"
+			theme="gray"
+			icon-left="lucide-map-pin"
+			label="Save pin"
+			class="ml-auto"
+			:loading="saving"
+			:disabled="!pin"
+			@click="save"
+		/>
+	</PageHeader>
+	<div class="flex h-full min-h-0 flex-col">
+		<div class="flex flex-wrap items-center gap-3 px-3 py-3 sm:px-5">
+			<div class="w-full sm:w-96">
+				<AddressSearch placeholder="Search to jump to a place" @pick="place" />
 			</div>
-			<div class="ml-auto w-full sm:w-96">
-				<AddressSearch placeholder="Search to jump to a place…" @pick="place" />
-			</div>
-			<button
-				class="rounded-4 bg-surface-gray-7 px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
-				:disabled="!pin || saving"
-				@click="save"
-			>
-				{{ saving ? "Saving…" : "Save pin" }}
-			</button>
-		</header>
-		<p class="px-4 py-2 text-xs text-ink-gray-5">
-			Click the map to place the pin, then drag it to fine-tune. A pin you set here is never
-			changed by automatic lookups.
-		</p>
-		<p
+			<p class="text-sm text-ink-gray-5">
+				Click the map to place the pin, then drag it. Automatic lookups never change a pin
+				set here.
+			</p>
+		</div>
+		<div
 			v-if="saved"
-			class="mx-4 mb-2 rounded-4 bg-surface-green-2 px-3 py-2 text-sm text-ink-green-6"
+			class="mx-3 mb-3 flex items-center gap-2 rounded-5 bg-surface-green-2 px-3 py-2 text-base text-ink-green-6 sm:mx-5"
+			role="status"
 		>
-			Saved. You can close this tab and return to the form.
-		</p>
-		<div class="min-h-0 flex-1"><PreviewMap :pin="pin" :pickable="true" @pick="place" /></div>
+			<span class="lucide-circle-check size-4" aria-hidden="true" />
+			Saved. You can close this tab and go back to the form.
+		</div>
+		<div class="min-h-0 flex-1 border-t border-outline-gray-1">
+			<PreviewMap :pin="pin" :pickable="true" @pick="place" />
+		</div>
 	</div>
 </template>
