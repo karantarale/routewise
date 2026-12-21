@@ -9,7 +9,7 @@ Thank you for your help. This page tells you how to set up a test site, run the 
 
    ```
    bench get-app erpnext --branch version-16
-   bench get-app https://github.com/karantarale-tech/routewise --branch develop
+   bench get-app https://github.com/karantarale/routewise --branch develop
    bench new-site routewise.localhost --install-app erpnext --install-app routewise
    bench --site routewise.localhost set-config allow_tests true
    ```

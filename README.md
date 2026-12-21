@@ -4,11 +4,11 @@
 
 **Technician routes for ERPNext: assign each job, order each route on real roads, and send it to a phone app.** A Frappe app for ERPNext v16.
 
-[![CI](https://github.com/karantarale-tech/routewise/actions/workflows/ci.yml/badge.svg?branch=version-16&event=push)](https://github.com/karantarale-tech/routewise/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/karantarale-tech/routewise)](https://github.com/karantarale-tech/routewise/releases)
+[![CI](https://github.com/karantarale/routewise/actions/workflows/ci.yml/badge.svg?branch=version-16&event=push)](https://github.com/karantarale/routewise/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/karantarale/routewise)](https://github.com/karantarale/routewise/releases)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](license.txt)
 
-[User guide](docs/wiki/routewise-overview.md) · [Install](#install) · [Releases](https://github.com/karantarale-tech/routewise/releases) · [Report a problem](https://github.com/karantarale-tech/routewise/issues/new/choose)
+[User guide](docs/wiki/routewise-overview.md) · [Install](#install) · [Releases](https://github.com/karantarale/routewise/releases) · [Report a problem](https://github.com/karantarale/routewise/issues/new/choose)
 
 ---
 
@@ -67,7 +67,7 @@ Each option is in **RouteWise Settings**, and it is off until you turn it on. Th
 ## Install
 
 ```bash
-bench get-app https://github.com/karantarale-tech/routewise --branch version-16
+bench get-app https://github.com/karantarale/routewise --branch version-16
 bench --site your-site install-app routewise
 bench build --app routewise
 ```
