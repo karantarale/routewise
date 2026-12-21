@@ -94,9 +94,10 @@ One GitHub App can serve all of an owner's repositories. Each repository names i
 
 Frappe's app registry is the `frappe/marketplace` repository. Pilot reads it for `get-app`. A release reaches it through a pull request on the registry. Pushing to `version-16` lists nothing.
 
-1. The **Release** workflow calls `marketplace.yml` when it tags a new version.
-2. `marketplace.yml` runs the registry's `tools/add_release.py` on the release commit. It pushes the branch `publish/routewise-version-16` to your fork of the registry, and opens or updates one pull request on `frappe/marketplace`.
-3. The registry checks the commit (schema, Semgrep rules and an install test). A pull request that only adds a release merges on its own.
+1. The **Release** workflow builds prebuilt assets for the release commit (see below).
+2. Then it calls `marketplace.yml`.
+3. `marketplace.yml` runs the registry's `tools/add_release.py` on the release commit. It pushes the branch `publish/routewise-version-16` to your fork of the registry, and opens or updates one pull request on `frappe/marketplace`.
+4. The registry checks the commit (schema, Semgrep rules and an install test). A pull request that only adds a release merges on its own.
 
 The workflow does nothing, and shows a warning, until the repository has:
 
@@ -108,4 +109,19 @@ The workflow does nothing, and shows a warning, until the repository has:
 A fine-grained token cannot open a pull request on a repository of another owner. To list the newest commit of `version-16` again, run **Actions**, **Marketplace**, **Run workflow**.
 
 The first listing of the app is a separate pull request on the registry that adds RouteWise to `apps.json`. After it merges, each release updates the entry.
+
+## Prebuilt Assets (`assets` job and `assets.yml`)
+
+The registry's install test builds assets with at most 1 GiB of memory, as on a small server. The RouteWise frontend (the map and the timeline) needs more. So each release publishes its built assets, as ERPNext does:
+
+1. The `assets` job of the **Release** workflow calls Pilot's `frappe/pilot/.github/workflows/app-assets.yml` for the release commit.
+2. That workflow builds the assets on a GitHub runner against Frappe `version-16`.
+3. It uploads `routewise-<commit>.tar.gz` and its `.sha256` to the `assets-version-16` release. It keeps the newest 30 untagged commits and every tagged one.
+4. Pilot's `get-app` and the registry check download this archive instead of building the assets.
+
+The `marketplace` job waits for the `assets` job, so the archive exists before the registry checks the release.
+
+The release commit has `[skip ci]`, so a workflow that runs on push does not run for it. That is why the job is in the **Release** workflow.
+
+To build assets for an older commit, run **Actions**, **Assets**, **Run workflow** on `version-16`, with the commit as `ref`. Do not edit or delete the `assets-version-16` release.
 
