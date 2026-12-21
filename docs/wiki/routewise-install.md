@@ -54,7 +54,7 @@ Use a terminal on the server. Go to the bench folder, for example `cd ~/frappe-b
 
 `bench get-app` installs the Python packages of the app, which include `ortools`. `bench build` also builds the RouteWise pages in `frontend/`.
 
-Pilot's `get-app` does not build the assets. Each release publishes them prebuilt, and Pilot downloads them. This makes the install faster, and it works on a small server that does not have the memory to build them.
+Each release also publishes its assets prebuilt. Pilot's `get-app` downloads them when they exist, and builds the assets only when they do not. This makes the install faster, and it works on a small server that does not have the memory to build them.
 
 ### 5.2 What the Install Does
 
