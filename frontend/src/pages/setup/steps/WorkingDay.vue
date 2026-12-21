@@ -33,7 +33,7 @@ async function next() {
 	);
 	nav.next();
 }
-const input = "w-full rounded-4 border border-rw-border bg-rw-surface px-3 py-2 text-sm";
+const input = "form-input w-full";
 </script>
 
 <template>
@@ -73,7 +73,7 @@ const input = "w-full rounded-4 border border-rw-border bg-rw-surface px-3 py-2 
 				><input id="bb" v-model="form.break_before" type="time" :class="input"
 			/></Field>
 		</div>
-		<p v-if="bad()" class="text-sm text-rw-red-ink">
+		<p v-if="bad()" class="text-sm text-ink-red-5">
 			Check the times: the day must end after it starts, and the break window must end after
 			it starts.
 		</p>
@@ -89,7 +89,7 @@ const input = "w-full rounded-4 border border-rw-border bg-rw-surface px-3 py-2 
 			<a
 				href="/desk/holiday-list/new"
 				target="_blank"
-				class="mt-1 inline-block text-xs text-rw-accent-text underline"
+				class="mt-1 inline-block text-xs text-ink-gray-8 underline"
 				>Create a holiday list</a
 			>
 		</Field>

@@ -3,7 +3,6 @@ import { toast } from "frappe-ui";
 import { inject, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { call } from "@/lib/api";
-import Icon from "@/components/Icon.vue";
 import StepFrame from "./StepFrame.vue";
 
 const router = useRouter();
@@ -40,20 +39,20 @@ const fix = (c) => (c.fix.startsWith("/") ? c.fix : null);
 		next-label="Plan your first day"
 		@next="finish"
 	>
-		<p v-if="error" class="mb-3 flex items-center gap-3 text-sm text-rw-red-ink" role="alert">
+		<p v-if="error" class="mb-3 flex items-center gap-3 text-sm text-ink-red-5" role="alert">
 			The check could not run: {{ error }}
-			<button class="text-xs text-rw-accent-text underline" @click="check">Retry</button>
+			<button class="text-xs text-ink-gray-8 underline" @click="check">Retry</button>
 		</p>
-		<ul class="divide-y divide-rw-border rounded-6 border border-rw-border">
+		<ul class="divide-y divide-outline-gray-2 rounded-6 border border-outline-gray-2">
 			<li v-for="c in checks" :key="c.id" class="flex items-start gap-3 px-3 py-2.5">
 				<span
 					class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-white"
-					:class="c.status === 'ok' ? 'bg-green-700' : 'bg-amber-500'"
-					><Icon :name="c.status === 'ok' ? 'check' : 'alert'" :size="12"
+					:class="c.status === 'ok' ? 'bg-surface-green-7' : 'bg-surface-amber-7'"
+					><span class="size-3" :class="c.status === 'ok' ? 'lucide-check' : 'lucide-triangle-alert'" aria-hidden="true"
 				/></span>
 				<span class="min-w-0 flex-1"
 					><span class="block text-sm font-medium">{{ c.label }}</span
-					><span v-if="c.message" class="block text-xs text-rw-ink-2">{{
+					><span v-if="c.message" class="block text-xs text-ink-gray-7">{{
 						c.message
 					}}</span></span
 				>
@@ -61,12 +60,12 @@ const fix = (c) => (c.fix.startsWith("/") ? c.fix : null);
 					v-if="c.status !== 'ok' && fix(c)"
 					:href="c.fix"
 					target="_blank"
-					class="text-xs text-rw-accent-text underline"
+					class="text-xs text-ink-gray-8 underline"
 					>Fix</a
 				>
 				<button
 					v-else-if="c.status !== 'ok'"
-					class="text-xs text-rw-accent-text underline"
+					class="text-xs text-ink-gray-8 underline"
 					@click="nav.go(c.fix.split('/')[1])"
 				>
 					Fix

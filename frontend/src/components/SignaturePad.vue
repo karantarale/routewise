@@ -55,7 +55,7 @@ function wipe() {
 	<div class="relative">
 		<canvas
 			ref="canvas"
-			class="block h-36 w-full touch-none rounded-4 border border-rw-border bg-white"
+			class="block h-36 w-full touch-none rounded-4 border border-outline-gray-2 bg-white"
 			role="img"
 			aria-label="Signature box"
 			@pointerdown.prevent="down"

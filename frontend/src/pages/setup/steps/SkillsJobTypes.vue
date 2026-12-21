@@ -48,12 +48,12 @@ async function next() {
 			<button
 				v-for="t in state.data.templates"
 				:key="t"
-				class="rounded-6 border border-rw-border p-3 text-left text-sm hover:bg-rw-surface-2 disabled:opacity-50"
+				class="rounded-6 border border-outline-gray-2 p-3 text-left text-sm hover:bg-surface-gray-2 disabled:opacity-50"
 				:disabled="!!busy"
 				@click="apply(t)"
 			>
 				<span class="block font-medium">{{ t }}</span
-				><span class="text-xs text-rw-ink-3">{{
+				><span class="text-xs text-ink-gray-5">{{
 					busy === t
 						? "Adding…"
 						: t === "Blank"
@@ -68,10 +68,10 @@ async function next() {
 				<span
 					v-for="s in state.skills"
 					:key="s"
-					class="rounded-full bg-rw-surface-3 px-2.5 py-1 text-xs"
+					class="rounded-full bg-surface-gray-3 px-2.5 py-1 text-xs"
 					>{{ s }}</span
 				>
-				<span v-if="!state.skills.length" class="text-sm text-rw-ink-3"
+				<span v-if="!state.skills.length" class="text-sm text-ink-gray-5"
 					>No skills yet. Pick a template or add one below.</span
 				>
 			</div>
@@ -80,12 +80,12 @@ async function next() {
 					v-model="newSkill"
 					placeholder="Add a skill"
 					aria-label="New skill"
-					class="flex-1 rounded-4 border border-rw-border bg-rw-surface px-3 py-2 text-sm"
+					class="form-input flex-1"
 				/>
-				<button class="rounded-4 bg-rw-surface-3 px-3 text-sm font-medium">Add</button>
+				<button class="inline-flex h-7 items-center rounded-4 bg-surface-gray-2 px-2.5 text-base text-ink-gray-8 transition-colors hover:bg-surface-gray-3">Add</button>
 			</form>
 		</div>
-		<p class="text-xs text-rw-ink-3">
+		<p class="text-xs text-ink-gray-5">
 			{{ counts.job_types }} job type{{ counts.job_types === 1 ? "" : "s" }} ready. Edit them
 			any time in
 			<a href="/desk/service-job-type" target="_blank" class="underline">Service Job Type</a

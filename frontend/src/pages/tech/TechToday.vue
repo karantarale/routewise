@@ -1,7 +1,6 @@
 <script setup>
 import maplibregl from "@/lib/maplibre";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import Icon from "@/components/Icon.vue";
 import { boot } from "@/lib/boot";
 import { BasemapAttribution, basemap, styleFor, transformRequest } from "@/lib/basemap";
 import { bounds } from "@/lib/geo";
@@ -213,31 +212,31 @@ const statusText = {
 		<template #actions>
 			<span
 				v-if="state.offline"
-				class="rounded-full bg-rw-amber-soft px-2 py-0.5 text-xs text-rw-amber-ink"
+				class="rounded-full bg-surface-amber-2 px-2 py-0.5 text-xs text-ink-amber-6"
 				>Offline</span
 			>
 			<span
 				v-if="state.pending"
-				class="rounded-full bg-rw-blue-soft px-2 py-0.5 text-xs text-rw-blue-ink"
+				class="rounded-full bg-surface-blue-2 px-2 py-0.5 text-xs text-ink-blue-6"
 				>{{ state.pending }} to sync</span
 			>
 			<button
-				class="grid h-9 w-9 place-items-center rounded-full text-rw-ink-2 hover:bg-rw-surface-2"
+				class="grid h-9 w-9 place-items-center rounded-full text-ink-gray-7 hover:bg-surface-gray-2"
 				aria-label="Sign out"
 				title="Sign out"
 				@click="logout"
 			>
-				<Icon name="logout" :size="18" />
+				<span class="lucide-log-out size-4.5 shrink-0" aria-hidden="true" />
 			</button>
 		</template>
 
 		<div
 			v-if="state.failed.length"
-			class="bg-rw-red-soft px-4 py-2 text-sm text-rw-red-ink"
+			class="bg-surface-red-2 px-4 py-2 text-sm text-ink-red-5"
 			role="alert"
 		>
 			<div class="flex items-center gap-3">
-				<Icon name="alert" /> {{ state.failed.length }} update{{
+				<span class="lucide-triangle-alert size-4 shrink-0" aria-hidden="true" /> {{ state.failed.length }} update{{
 					state.failed.length > 1 ? "s were" : " was"
 				}}
 				not accepted. Tell dispatch.
@@ -253,14 +252,14 @@ const statusText = {
 				<li
 					v-for="f in state.failed"
 					:key="f.id"
-					class="flex items-start gap-2 rounded-4 bg-rw-surface px-3 py-2 text-rw-ink"
+					class="flex items-start gap-2 rounded-4 bg-surface-base px-3 py-2 text-ink-gray-9"
 				>
 					<span class="min-w-0 flex-1"
 						><span class="block font-medium">{{ f.label }} · {{ failedText(f) }}</span
-						><span class="block text-xs text-rw-ink-3">{{ f.error }}</span></span
+						><span class="block text-xs text-ink-gray-5">{{ f.error }}</span></span
 					>
 					<button
-						class="shrink-0 text-xs text-rw-ink-2 underline"
+						class="shrink-0 text-xs text-ink-gray-7 underline"
 						:aria-label="`Dismiss the update for ${f.label}`"
 						@click="tr.dismissFailed(f.id)"
 					>
@@ -272,10 +271,10 @@ const statusText = {
 
 		<div
 			v-if="state.route?.changed"
-			class="flex items-center gap-3 bg-rw-amber-soft px-4 py-2 text-sm text-rw-amber-ink"
+			class="flex items-center gap-3 bg-surface-amber-2 px-4 py-2 text-sm text-ink-amber-6"
 			role="alert"
 		>
-			<Icon name="alert" /> Dispatch sent you this route. Check the stops.
+			<span class="lucide-triangle-alert size-4 shrink-0" aria-hidden="true" /> Dispatch sent you this route. Check the stops.
 			<button
 				class="ml-auto rounded-3 bg-rw-amber-ink px-3 py-1 text-xs font-medium text-rw-amber-soft"
 				aria-label="I have checked the new route"
@@ -285,13 +284,13 @@ const statusText = {
 			</button>
 		</div>
 
-		<div v-if="state.loading && !state.route" class="p-6 text-center text-sm text-rw-ink-3">
+		<div v-if="state.loading && !state.route" class="p-6 text-center text-sm text-ink-gray-5">
 			Loading your route…
 		</div>
 		<div v-else-if="!state.route" class="m-auto max-w-sm p-8 text-center">
-			<Icon name="route" :size="28" class="mx-auto mb-2 text-rw-ink-3" />
+			<span class="lucide-route size-7 shrink-0 mx-auto mb-2 text-ink-gray-5" aria-hidden="true" />
 			<h2 class="font-semibold">No route today</h2>
-			<p class="mt-1 text-sm text-rw-ink-3">
+			<p class="mt-1 text-sm text-ink-gray-5">
 				{{
 					state.error ||
 					"Your dispatcher has not published a route for you yet. This page updates by itself."
@@ -306,18 +305,18 @@ const statusText = {
 
 			<section
 				v-if="next"
-				class="-mt-4 relative rounded-t-7 bg-rw-surface p-4 shadow-[0_-8px_24px_rgba(0,0,0,.12)]"
+				class="-mt-4 relative rounded-t-7 bg-surface-base p-4 shadow-[0_-8px_24px_rgba(0,0,0,.12)]"
 			>
-				<p class="text-xs font-semibold uppercase tracking-wide text-rw-ink-3">
+				<p class="text-xs font-semibold uppercase tracking-wide text-ink-gray-5">
 					Next stop
 				</p>
 				<h2 class="mt-0.5 text-xl font-semibold">{{ label(next) }}</h2>
-				<p class="text-sm text-rw-ink-2">{{ next.job?.address_text }}</p>
+				<p class="text-sm text-ink-gray-7">{{ next.job?.address_text }}</p>
 				<p class="mt-1 text-sm">
-					<Icon name="clock" :size="14" class="mr-1 inline" />Arrive
+					<span class="lucide-clock size-3.5 shrink-0 mr-1 inline" aria-hidden="true" />Arrive
 					{{ fmtTime(next.arrive) }} · {{ fmtDuration(next.drive_min) }} ·
 					{{ fmtDist(next.km) }}
-					<span v-if="next.job?.window_from" class="text-rw-ink-3">
+					<span v-if="next.job?.window_from" class="text-ink-gray-5">
 						· window {{ fmtTime(next.job.window_from) }}–{{
 							fmtTime(next.job.window_to)
 						}}</span
@@ -325,21 +324,21 @@ const statusText = {
 				</p>
 				<div class="mt-3 grid grid-cols-2 gap-2">
 					<button
-						class="col-span-2 flex h-12 items-center justify-center gap-2 rounded-6 bg-rw-accent font-medium text-white"
+						class="col-span-2 flex h-12 items-center justify-center gap-2 rounded-6 bg-surface-gray-7 font-medium text-white"
 						:aria-expanded="navOpen"
 						@click="navOpen = !navOpen"
 					>
-						<Icon name="navigation" /> Navigate
+						<span class="lucide-navigation size-4 shrink-0" aria-hidden="true" /> Navigate
 					</button>
 					<a
 						v-if="next.job?.contact_phone"
 						:href="`tel:${next.job.contact_phone}`"
-						class="flex h-12 items-center justify-center gap-2 rounded-6 border border-rw-border font-medium"
-						><Icon name="phone" /> Call</a
+						class="flex h-12 items-center justify-center gap-2 rounded-6 border border-outline-gray-2 font-medium"
+						><span class="lucide-phone size-4 shrink-0" aria-hidden="true" /> Call</a
 					>
 					<router-link
 						:to="`/tech/stop/${next.seq}`"
-						class="flex h-12 items-center justify-center rounded-6 border border-rw-border font-medium"
+						class="flex h-12 items-center justify-center rounded-6 border border-outline-gray-2 font-medium"
 						:class="next.job?.contact_phone ? '' : 'col-span-2'"
 						>Details</router-link
 					>
@@ -351,7 +350,7 @@ const statusText = {
 						:href="l.href"
 						target="_blank"
 						rel="noopener"
-						class="flex-1 rounded-4 border border-rw-border py-2 text-center text-sm"
+						class="flex-1 rounded-4 border border-outline-gray-2 py-2 text-center text-sm"
 						>{{ l.label }}</a
 					>
 				</div>
@@ -378,17 +377,17 @@ const statusText = {
 					>
 				</div>
 			</section>
-			<section v-else class="m-4 rounded-7 bg-rw-surface p-6 text-center">
-				<Icon name="check" :size="28" class="mx-auto mb-2 text-rw-green-ink" />
+			<section v-else class="m-4 rounded-6 bg-surface-base p-6 text-center">
+				<span class="lucide-check size-7 shrink-0 mx-auto mb-2 text-ink-green-6" aria-hidden="true" />
 				<h2 class="text-lg font-semibold">All done for today</h2>
-				<p class="text-sm text-rw-ink-3">Thank you. Drive safely home.</p>
+				<p class="text-sm text-ink-gray-5">Thank you. Drive safely home.</p>
 			</section>
 
 			<ol class="space-y-1.5 p-3" aria-label="All stops">
 				<li v-for="(s, i) in jobStops" :key="s.seq">
 					<router-link
 						:to="`/tech/stop/${s.seq}`"
-						class="flex items-center gap-3 rounded-6 bg-rw-surface px-3 py-2.5"
+						class="flex items-center gap-3 rounded-6 bg-surface-base px-3 py-2.5"
 						:class="
 							['Done', 'Could not do'].includes(s.done_status) ? 'opacity-55' : ''
 						"
@@ -397,22 +396,18 @@ const statusText = {
 							class="grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-semibold"
 							:style="badge(s)"
 						>
-							<Icon
-								v-if="s.done_status === 'Done'"
-								name="check"
-								:size="14"
-							/><template v-else>{{ i + 1 }}</template>
+							<span class="lucide-check size-3.5 shrink-0" aria-hidden="true" /><template v-else>{{ i + 1 }}</template>
 						</span>
 						<span class="min-w-0 flex-1"
 							><span class="block truncate text-sm font-medium">{{ label(s) }}</span
-							><span class="block truncate text-xs text-rw-ink-3"
+							><span class="block truncate text-xs text-ink-gray-5"
 								>{{ fmtTime(s.arrive) }} · {{ s.job?.address_text }}</span
 							></span
 						>
-						<span v-if="s.done_status" class="text-xs text-rw-ink-3">{{
+						<span v-if="s.done_status" class="text-xs text-ink-gray-5">{{
 							statusText[s.done_status]
 						}}</span>
-						<Icon v-else name="chevron-right" class="text-rw-ink-3" />
+						<span class="lucide-chevron-right size-4 shrink-0 text-ink-gray-5" aria-hidden="true" />
 					</router-link>
 				</li>
 			</ol>
