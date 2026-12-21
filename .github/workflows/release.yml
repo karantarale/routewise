@@ -84,9 +84,21 @@ jobs:
             --title "chore: merge version-16 into develop" \
             --body "The release changed version-16. This pull request brings it to develop. The automatic merge had a conflict."
 
-  # List the new release in Frappe's app registry. The workflow does nothing until the two settings exist.
-  marketplace:
+  # Prebuilt assets for the release commit, as ERPNext does. The registry check builds assets
+  # within 1 GiB, which RouteWise's map and timeline exceed. Pilot downloads this archive instead.
+  assets:
     needs: release
+    if: needs.release.outputs.released == 'true'
+    uses: frappe/pilot/.github/workflows/app-assets.yml@develop
+    permissions:
+      contents: write
+    with:
+      ref: ${{ needs.release.outputs.commit }}
+
+  # List the new release in Frappe's app registry. The workflow does nothing until the two settings exist.
+  # It waits for the assets, because the registry check looks for them.
+  marketplace:
+    needs: [release, assets]
     if: needs.release.outputs.released == 'true'
     uses: ./.github/workflows/marketplace.yml
     with:
