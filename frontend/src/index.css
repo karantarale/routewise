@@ -61,10 +61,6 @@ body { background: var(--rw-page); color: var(--rw-ink); }
 	border-color: var(--rw-border);
 }
 :where(input, textarea)::placeholder { color: var(--rw-ink-3); opacity: 1; }
-:where(a, button):focus-visible {
-	outline: 2px solid var(--outline-gray-4);
-	outline-offset: 1px;
-}
 :where(select option) { background: var(--rw-surface); color: var(--rw-ink); }
 
 /* Glass: floating panels over the map */
@@ -107,43 +103,52 @@ html[data-theme='dark'] .maplibregl-ctrl-attrib-button { filter: invert(1); }
 .rw-noscroll { scrollbar-width: none; }
 .rw-noscroll::-webkit-scrollbar { display: none; }
 
-/* Timeline: one row per technician, solid bars, no overlaps */
-.vis-timeline { border: 0; font-family: inherit; background: var(--rw-surface); color: var(--rw-ink); }
-.vis-panel.vis-center, .vis-panel.vis-left, .vis-panel.vis-top, .vis-panel.vis-bottom { border-color: var(--rw-border); }
-.vis-time-axis .vis-text { color: var(--rw-ink-3) !important; font-size: 11px; padding-left: 4px; }
+/* Timeline: one row per technician. A job is a block tinted in the technician's colour (--c), with
+   an edge in that colour. Working hours, overtime and rush hour are soft bands behind. */
+.vis-timeline { border: 0; font-family: inherit; background: var(--surface-base); color: var(--ink-gray-8); }
+.vis-panel.vis-center, .vis-panel.vis-left, .vis-panel.vis-top, .vis-panel.vis-bottom { border-color: var(--outline-gray-1); }
+.vis-time-axis .vis-text { color: var(--ink-gray-4) !important; font-size: 11px; padding-left: 4px; font-variant-numeric: tabular-nums; }
 .vis-time-axis .vis-grid.vis-minor { border-color: transparent; }
-.vis-time-axis .vis-grid.vis-major { border-color: var(--rw-surface-3); }
-.vis-panel.vis-background .vis-group, .vis-foreground .vis-group, .vis-labelset .vis-label { border-color: var(--rw-surface-3) !important; }
-.vis-labelset .vis-label { background: var(--rw-surface); color: var(--rw-ink); font-size: 13px; }
-.vis-labelset .vis-label .vis-inner { padding: 0 10px; }
-.vis-labelset .vis-label:hover { background: var(--rw-surface-2); cursor: pointer; }
-.tl-name { color: var(--rw-ink); display: flex; align-items: center; gap: 8px; min-width: 150px; height: 100%; }
+.vis-time-axis .vis-grid.vis-major { border-color: var(--surface-gray-2); }
+.vis-panel.vis-background .vis-group, .vis-foreground .vis-group, .vis-labelset .vis-label { border-color: transparent !important; }
+.vis-labelset .vis-label { background: var(--surface-base); color: var(--ink-gray-7); font-size: 13px; }
+.vis-labelset .vis-label .vis-inner { padding: 0 12px 0 16px; }
+.vis-labelset .vis-label:hover { color: var(--ink-gray-9); cursor: pointer; }
+.tl-name { display: flex; align-items: center; gap: 8px; min-width: 150px; height: 100%; }
 .tl-name i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-.tl-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
-.tl-n.muted { color: var(--rw-ink-3); font-weight: 400; }
-.tl-name em { font-style: normal; font-size: 11px; color: var(--rw-ink-3); flex: none; }
+.tl-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-n.muted { color: var(--ink-gray-5); }
+.tl-name em { font-style: normal; font-size: 11px; color: var(--ink-gray-5); flex: none; font-variant-numeric: tabular-nums; }
 
-.vis-item { border: 0; border-radius: 6px; font-size: 12px; background: transparent; color: inherit; }
-.vis-item.job { height: 24px; }
+.vis-item { border: 0; border-radius: 6px; font-size: 11px; background: transparent; color: inherit; }
+.vis-item.job {
+	height: 26px;
+	background: color-mix(in srgb, var(--c) 20%, var(--surface-base));
+	box-shadow: inset 2.5px 0 0 var(--c);
+	color: var(--ink-gray-8);
+	transition: box-shadow 0.15s, transform 0.15s;
+}
+.vis-item.job:hover { transform: translateY(-1px); box-shadow: inset 2.5px 0 0 var(--c), 0 4px 10px -4px rgb(0 0 0 / 0.25); }
 .vis-item.job .vis-item-content { padding: 0; }
-.tl-job { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; }
-.tl-seq { font-weight: 700; flex: none; }
+.tl-job { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; font-weight: 500; }
+.tl-seq { font-weight: 600; flex: none; color: var(--ink-gray-6); font-variant-numeric: tabular-nums; }
 .tl-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tl-lock { flex: none; margin-right: -2px; }
-.vis-item.vis-selected { box-shadow: 0 0 0 2px var(--rw-ink); }
-.vis-item.finished { opacity: 0.45; }
-.vis-item.late { box-shadow: inset 0 0 0 2px var(--rw-red-ink); }
-.vis-item.drive, .vis-item.brk { height: 24px; background: transparent; border: 0; }
-.vis-item.drive .vis-item-content, .vis-item.brk .vis-item-content { display: flex; align-items: center; height: 24px; padding: 0; }
-.tl-line { flex: 1; height: 2px; border-radius: 2px; background: var(--rw-scroll); }
-.tl-brk { flex: 1; height: 16px; line-height: 14px; padding: 0 6px; border: 1px dashed var(--rw-ink-3); border-radius: 5px; color: var(--rw-ink-3); font-size: 11px; overflow: hidden; }
-.vis-item.vis-background.shift { background: var(--rw-surface-2); }
-.vis-item.vis-background.traffic { background: repeating-linear-gradient(135deg, var(--rw-amber-soft) 0 3px, transparent 3px 9px); }
-.vis-item.vis-background.ot { background: var(--rw-red-soft); }
-.vis-custom-time { background: var(--rw-accent-text); width: 2px; }
-.vis-tooltip { background: var(--rw-inverse); color: var(--rw-inverse-ink); border-radius: 6px; border: 0; padding: 6px 10px; font-size: 12px; }
+.tl-lock { flex: none; margin-right: -2px; color: var(--ink-gray-6); }
+.vis-timeline .vis-item.job.vis-selected { background: color-mix(in srgb, var(--c) 32%, var(--surface-base)); border-color: transparent; box-shadow: inset 2.5px 0 0 var(--c), 0 0 0 2px var(--outline-gray-4), 0 4px 10px -4px rgb(0 0 0 / 0.25); }
+.vis-item.job.finished { opacity: 0.55; }
+.vis-item.job.finished .tl-txt { text-decoration: line-through; }
+.vis-item.job.late { box-shadow: inset 2.5px 0 0 var(--c), inset 0 0 0 1.5px var(--ink-red-5); }
+.vis-item.drive, .vis-item.brk { height: 26px; background: transparent; border: 0; }
+.vis-item.drive .vis-item-content, .vis-item.brk .vis-item-content { display: flex; align-items: center; height: 26px; padding: 0; }
+.tl-line { flex: 1; height: 0; border-top: 1.5px dotted var(--outline-gray-4); }
+.tl-brk { flex: 1; height: 18px; line-height: 16px; padding: 0 6px; border: 1px dashed var(--outline-gray-3); border-radius: 6px; color: var(--ink-gray-5); font-size: 11px; overflow: hidden; }
+.vis-item.vis-background.shift { background: var(--surface-gray-1); }
+.vis-item.vis-background.traffic { background: color-mix(in srgb, var(--surface-amber-1) 55%, transparent); }
+.vis-item.vis-background.ot { background: var(--surface-red-2); }
+.vis-custom-time { background: var(--surface-red-7); width: 1.5px; }
+.vis-current-time { background: var(--surface-red-7); }
+.vis-tooltip { background: var(--ink-gray-9) !important; color: var(--surface-base) !important; border-radius: 8px !important; border: 0 !important; padding: 6px 10px !important; font-size: 12px !important; font-family: inherit !important; box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35) !important; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
-.rw-primary { background: var(--rw-accent) !important; color: #fff !important; }
-.rw-primary:hover { filter: brightness(1.1); }
+

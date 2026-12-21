@@ -1,9 +1,15 @@
 <script setup>
-import { Button } from "frappe-ui";
-import { computed } from "vue";
+import {
+	Breadcrumbs,
+	Button,
+	Dialog,
+	Dropdown,
+	PageHeader,
+	TextInput,
+	Tooltip,
+} from "frappe-ui";
+import { computed, nextTick, ref } from "vue";
 import { fmtDay } from "@/lib/time";
-import Icon from "./Icon.vue";
-import MoreMenu from "./MoreMenu.vue";
 
 const props = defineProps({
 	date: String,
@@ -39,165 +45,281 @@ const emit = defineEmits([
 	"compare",
 	"plan-week",
 ]);
-const styles = ["Balanced", "Least driving", "Important jobs first", "Fair workload"];
+
+const STYLES = [
+	{ label: "Balanced", icon: "lucide-scale" },
+	{ label: "Least driving", icon: "lucide-car" },
+	{ label: "Important jobs first", icon: "lucide-flag" },
+	{ label: "Fair workload", icon: "lucide-users" },
+];
+const style = computed(() => props.plan?.planning_style || "Balanced");
+const styleIcon = computed(
+	() => STYLES.find((s) => s.label === style.value)?.icon || "lucide-sliders-horizontal"
+);
+const styleOptions = computed(() =>
+	STYLES.map((s) => ({
+		label: s.label,
+		icon: s.icon,
+		selected: s.label === style.value,
+		onClick: () => emit("style", s.label),
+	}))
+);
 const published = computed(() => props.plan?.status === "Published");
-const menu = computed(() => [
-	{
-		label: "Fill gaps (keep everything else)",
-		onSelect: () => emit("run", "fill"),
-		disabled: props.busy,
-		hidden: !props.hasRoutes,
-	},
-	{
-		label: "Compare plans (try every style)",
-		onSelect: () => emit("compare"),
-		disabled: props.busy,
-		hidden: !props.hasRoutes,
-	},
-	{
-		label: "Unlock all jobs",
-		onSelect: () => emit("unlock"),
-		disabled: props.busy,
-		hidden: !props.hasRoutes,
-	},
-	{
-		label: "Redraw roads (travel times were estimated)",
-		onSelect: () => emit("redraw"),
-		disabled: props.busy,
-		hidden: props.plan?.road_source !== "Partly estimated",
-	},
-	{
-		label: props.plannable
-			? `Plan the ${props.plannable} other days with jobs`
-			: "Plan other days with jobs",
-		onSelect: () => emit("plan-days"),
-		disabled: props.busy || !props.plannable,
-	},
-	{
-		label: "Plan the next 3 days together",
-		onSelect: () => emit("plan-week", 3),
-		disabled: props.busy,
-	},
-	{
-		label: "Plan the next 7 days together",
-		onSelect: () => emit("plan-week", 7),
-		disabled: props.busy,
-	},
-	{ label: "Day strip", onSelect: () => emit("toggle-days"), checked: props.showDays },
-	{ label: "Timeline", onSelect: () => emit("toggle-timeline"), checked: props.showTimeline },
-	{ label: "Keyboard shortcuts", onSelect: () => emit("shortcuts"), key: "?" },
-]);
+const dayLabel = computed(() =>
+	fmtDay(props.date, { weekday: "short", day: "numeric", month: "short", year: "numeric" })
+);
+const depotOptions = computed(() =>
+	(props.depots || []).map((d) => ({
+		label: d.name,
+		icon: "lucide-warehouse",
+		selected: d.name === props.depot,
+		onClick: () => emit("depot", d.name),
+	}))
+);
+
+// On a phone the search box does not fit in the header: it opens in a small dialog.
+const searchOpen = ref(false);
+const searchInput = ref(null);
+async function openSearch() {
+	searchOpen.value = true;
+	await nextTick();
+	searchInput.value?.$el?.querySelector?.("input")?.focus();
+}
+function runSearch() {
+	emit("search");
+	searchOpen.value = false;
+}
+
+const more = computed(() => {
+	const plan = [
+		...(props.hasRoutes
+			? [
+					{
+						label: "Fill gaps, keep the rest",
+						icon: "lucide-puzzle",
+						disabled: props.busy,
+						onClick: () => emit("run", "fill"),
+					},
+					{
+						label: "Compare plans",
+						icon: "lucide-columns-3",
+						disabled: props.busy,
+						onClick: () => emit("compare"),
+					},
+			  ]
+			: []),
+		{
+			label: props.plannable
+				? `Plan the ${props.plannable} other days with jobs`
+				: "Plan other days with jobs",
+			icon: "lucide-calendar-check",
+			disabled: props.busy || !props.plannable,
+			onClick: () => emit("plan-days"),
+		},
+		{
+			label: "Plan the next 3 days together",
+			icon: "lucide-calendar-range",
+			disabled: props.busy,
+			onClick: () => emit("plan-week", 3),
+		},
+		{
+			label: "Plan the next 7 days together",
+			icon: "lucide-calendar-days",
+			disabled: props.busy,
+			onClick: () => emit("plan-week", 7),
+		},
+	];
+	const board = [
+		...(props.narrow
+			? [
+					{ label: "Search jobs", icon: "lucide-search", onClick: openSearch },
+					{
+						label: `Style: ${style.value}`,
+						icon: styleIcon.value,
+						submenu: styleOptions.value,
+					},
+			  ]
+			: []),
+		...(props.hasRoutes
+			? [
+					{
+						label: "Unlock all jobs",
+						icon: "lucide-lock-open",
+						disabled: props.busy,
+						onClick: () => emit("unlock"),
+					},
+			  ]
+			: []),
+		...(props.plan?.road_source === "Partly estimated"
+			? [
+					{
+						label: "Redraw roads",
+						description: "Some travel times were estimated",
+						icon: "lucide-route",
+						disabled: props.busy,
+						onClick: () => emit("redraw"),
+					},
+			  ]
+			: []),
+		{
+			label: "Day strip",
+			icon: "lucide-calendar",
+			switch: true,
+			switchValue: props.showDays,
+			onClick: () => emit("toggle-days"),
+		},
+		{
+			label: "Timeline",
+			icon: "lucide-gantt-chart",
+			switch: true,
+			switchValue: props.showTimeline,
+			onClick: () => emit("toggle-timeline"),
+		},
+		{
+			label: "Keyboard shortcuts",
+			icon: "lucide-keyboard",
+			onClick: () => emit("shortcuts"),
+		},
+	];
+	return [
+		{ group: "Plan", options: plan },
+		{ group: "Board", options: board },
+	];
+});
 </script>
 
 <template>
-	<div
-		class="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-rw-border bg-rw-surface px-3 py-2"
-	>
-		<div class="flex items-center">
-			<button
-				class="grid h-9 w-9 place-items-center rounded-3 text-rw-ink-2 hover:bg-rw-surface-2"
-				aria-label="Previous day"
-				@click="emit('day', -1)"
+	<PageHeader class="gap-2">
+		<Breadcrumbs :items="[{ label: 'Dispatch' }]" class="max-xl:hidden" />
+		<div class="flex min-w-0 items-center gap-1 xl:ml-3">
+			<Tooltip text="Previous day (←)">
+				<Button
+					variant="ghost"
+					icon="lucide-chevron-left"
+					aria-label="Previous day"
+					@click="emit('day', -1)"
+				/>
+			</Tooltip>
+			<span
+				class="min-w-[8.5rem] whitespace-nowrap text-center text-base-medium tabular-nums text-ink-gray-8 max-sm:min-w-0"
+				>{{ dayLabel }}</span
 			>
-				<Icon name="chevron-left" />
-			</button>
-			<div class="min-w-[9.5rem] text-center text-sm font-semibold text-rw-ink">
-				{{
-					fmtDay(date, {
-						weekday: "short",
-						day: "numeric",
-						month: "short",
-						year: "numeric",
-					})
-				}}
-			</div>
-			<button
-				class="grid h-9 w-9 place-items-center rounded-3 text-rw-ink-2 hover:bg-rw-surface-2"
-				aria-label="Next day"
-				@click="emit('day', 1)"
-			>
-				<Icon name="chevron-right" />
-			</button>
+			<Tooltip text="Next day (→)">
+				<Button
+					variant="ghost"
+					icon="lucide-chevron-right"
+					aria-label="Next day"
+					@click="emit('day', 1)"
+				/>
+			</Tooltip>
+			<Dropdown v-if="depots.length > 1" :options="depotOptions">
+				<Button
+					variant="subtle"
+					icon-left="lucide-warehouse"
+					:label="depot"
+					icon-right="lucide-chevron-down"
+					class="ml-1 max-lg:hidden"
+					aria-label="Depot"
+				/>
+			</Dropdown>
 		</div>
-		<select
-			v-if="depots.length > 1"
-			:value="depot"
-			class="h-9 rounded-3 border px-2 text-sm"
-			aria-label="Depot"
-			@change="emit('depot', $event.target.value)"
-		>
-			<option v-for="d in depots" :key="d.name" :value="d.name">{{ d.name }}</option>
-		</select>
-		<select
-			:value="plan?.planning_style"
-			class="h-9 rounded-3 border px-2 text-sm"
-			aria-label="Planning style"
-			title="Planning style"
-			@change="emit('style', $event.target.value)"
-		>
-			<option v-for="s in styles" :key="s" :value="s">{{ s }}</option>
-			<option v-if="plan?.planning_style === 'Custom'" value="Custom">Custom</option>
-		</select>
-		<div
-			class="relative order-last w-full min-w-[10rem] sm:order-none sm:w-auto sm:flex-1 sm:max-w-xs"
-		>
-			<Icon
-				name="search"
-				:size="14"
-				class="pointer-events-none absolute left-2.5 top-3 text-rw-ink-3"
-			/>
-			<input
+
+		<div v-if="!narrow" class="w-60 min-w-0 shrink">
+			<TextInput
 				id="rw-search"
-				:value="query"
+				:model-value="query"
 				type="search"
 				placeholder="Search jobs or customers"
 				aria-label="Search jobs or customers"
-				class="h-9 w-full rounded-3 border pl-8 pr-2 text-sm"
-				@input="emit('update:query', $event.target.value)"
+				@update:model-value="(v) => emit('update:query', v)"
 				@keydown.enter="emit('search')"
-			/>
+			>
+				<template #prefix
+					><span class="lucide-search size-4 text-ink-gray-5" aria-hidden="true"
+				/></template>
+			</TextInput>
 		</div>
-		<div class="ml-auto flex items-center gap-1">
-			<button
-				class="grid h-9 w-9 place-items-center rounded-3 text-rw-ink-2 hover:bg-rw-surface-2 disabled:opacity-40"
-				:disabled="busy"
-				aria-label="Undo"
-				title="Undo (Ctrl+Z)"
-				@click="emit('undo')"
-			>
-				<Icon name="undo" />
-			</button>
-			<button
-				class="grid h-9 w-9 place-items-center rounded-3 text-rw-ink-2 hover:bg-rw-surface-2 disabled:opacity-40"
-				:disabled="busy"
-				aria-label="Redo"
-				title="Redo (Ctrl+Shift+Z)"
-				@click="emit('redo')"
-			>
-				<Icon name="redo" />
-			</button>
-			<template v-if="busy"
-				><Button variant="subtle" @click="emit('cancel')">Cancel</Button></template
-			>
-			<template v-else-if="!hasRoutes"
-				><Button
-					variant="solid"
-					class="rw-primary"
-					:disabled="noJobs"
-					:title="noJobs ? 'Add a job for this day first' : ''"
-					@click="emit('run', 'full')"
-					><span class="flex items-center gap-1.5"
-						><Icon name="play" :size="12" /> Plan day</span
-					></Button
-				></template
-			>
-			<template v-else>
-				<Button variant="subtle" @click="emit('run', 'replan')">Re-plan</Button>
-				<Button variant="solid" class="rw-primary" @click="emit('publish')">{{
-					published ? "Re-publish" : "Publish"
-				}}</Button>
+
+		<div class="ml-auto flex shrink-0 items-center gap-1">
+			<template v-if="hasRoutes">
+				<Tooltip text="Undo (Ctrl Z)">
+					<Button
+						variant="ghost"
+						icon="lucide-undo-2"
+						aria-label="Undo"
+						:disabled="busy"
+						class="max-md:hidden"
+						@click="emit('undo')"
+					/>
+				</Tooltip>
+				<Tooltip text="Redo (Ctrl Shift Z)">
+					<Button
+						variant="ghost"
+						icon="lucide-redo-2"
+						aria-label="Redo"
+						:disabled="busy"
+						class="max-md:hidden"
+						@click="emit('redo')"
+					/>
+				</Tooltip>
 			</template>
-			<MoreMenu :items="menu" />
+			<Dropdown :options="more" align="end">
+				<Button variant="ghost" icon="lucide-ellipsis" aria-label="More actions" />
+			</Dropdown>
+
+			<Dropdown v-if="!narrow && !busy" :options="styleOptions" align="end">
+				<Button
+					variant="subtle"
+					:icon-left="styleIcon"
+					:label="style"
+					icon-right="lucide-chevron-down"
+					aria-label="Planning style"
+				/>
+			</Dropdown>
+			<Button v-if="busy" label="Cancel" @click="emit('cancel')" />
+			<Tooltip v-else-if="!hasRoutes" :text="noJobs ? 'Add a job for this day first' : 'Plan the day (P)'">
+				<Button
+					variant="solid"
+					theme="gray"
+					icon-left="lucide-sparkles"
+					label="Plan day"
+					:disabled="noJobs"
+					@click="emit('run', 'full')"
+				/>
+			</Tooltip>
+			<template v-else>
+				<Tooltip text="Re-plan, keep locked jobs (R)">
+					<Button
+						variant="subtle"
+						icon-left="lucide-refresh-cw"
+						label="Re-plan"
+						class="max-sm:hidden"
+						@click="emit('run', 'replan')"
+					/>
+				</Tooltip>
+				<Button
+					variant="solid"
+					theme="gray"
+					icon-left="lucide-send"
+					:label="published ? 'Re-publish' : 'Publish'"
+					@click="emit('publish')"
+				/>
+			</template>
 		</div>
-	</div>
+	</PageHeader>
+
+	<Dialog v-model:open="searchOpen" title="Search jobs" size="sm">
+		<TextInput
+			ref="searchInput"
+			:model-value="query"
+			type="search"
+			placeholder="Job or customer"
+			aria-label="Search jobs or customers"
+			@update:model-value="(v) => emit('update:query', v)"
+			@keydown.enter="runSearch"
+		/>
+		<div class="mt-4 flex justify-end">
+			<Button variant="solid" theme="gray" label="Find" @click="runSearch" />
+		</div>
+	</Dialog>
 </template>

@@ -155,7 +155,7 @@ const menu = computed(() => [
 							:active="isActive(p.route)"
 							@click="router.push(p.route)"
 						/>
-						<Dropdown :options="menu" placement="top">
+						<Dropdown :options="menu" side="top" align="end">
 							<MobileNavItem label="More" icon="lucide-menu" :active="false" />
 						</Dropdown>
 					</MobileNav>

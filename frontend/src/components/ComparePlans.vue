@@ -28,10 +28,10 @@ const show = (row, value) => (row.time ? fmtDuration(value) : value);
 function delta(row, value) {
 	if (row.noCurrent) return null;
 	const d = value - (current.value[row.key] ?? 0);
-	if (!d) return { text: "same", cls: "text-rw-ink-3" };
+	if (!d) return { text: "same", cls: "text-ink-gray-5" };
 	const good = d * row.better > 0;
 	const text = `${d > 0 ? "+" : "−"}${row.time ? fmtDuration(Math.abs(d)) : Math.abs(d)}`;
-	return { text, cls: good ? "text-rw-green-ink" : "text-rw-red-ink" };
+	return { text, cls: good ? "text-ink-green-5" : "text-ink-red-5" };
 }
 </script>
 
@@ -43,40 +43,41 @@ function delta(row, value) {
 		@update:model-value="emit('close')"
 	>
 		<template #default>
-			<p class="mb-3 text-sm text-rw-ink-2">
+			<p class="mb-3 text-sm text-ink-gray-7">
 				The same day, planned in each style. Changes are against the plan you have now.
 				Nothing changes until you pick one.
 			</p>
 			<div
 				v-if="compare.loading"
-				class="rounded-6 border border-dashed border-rw-border p-6 text-center text-sm text-rw-ink-3"
+				class="flex flex-col items-center gap-3 py-12 text-center text-base text-ink-gray-5"
 				role="status"
 			>
+				<span class="lucide-loader-circle size-6 animate-spin" aria-hidden="true" />
 				Planning the day in every style. This takes about as long as one plan.
 			</div>
 			<div
 				v-else-if="compare.error"
-				class="rounded-6 border border-rw-border bg-rw-red-soft p-4 text-sm text-rw-red-ink"
+				class="flex items-center gap-2 rounded-5 bg-surface-red-2 p-4 text-base text-ink-red-6"
 				role="alert"
 			>
 				{{ compare.error }}
-				<Button class="ml-2" variant="subtle" @click="emit('again')">Try again</Button>
+				<Button class="ml-auto" label="Try again" @click="emit('again')" />
 			</div>
 			<div v-else-if="cards.length" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 				<article
 					v-for="c in cards"
 					:key="c.index"
-					class="flex flex-col rounded-6 border border-rw-border bg-rw-surface p-3"
+					class="flex flex-col rounded-5 border border-outline-gray-2 p-3"
 				>
-					<h3 class="text-sm font-semibold text-rw-ink">{{ c.styles.join(" · ") }}</h3>
+					<h3 class="text-base-semibold text-ink-gray-9">{{ c.styles.join(" · ") }}</h3>
 					<dl class="mt-2 flex-1 space-y-1.5 text-sm">
 						<div
 							v-for="row in ROWS"
 							:key="row.key"
 							class="flex items-baseline justify-between gap-2"
 						>
-							<dt class="text-rw-ink-3">{{ row.label }}</dt>
-							<dd class="text-rw-ink">
+							<dt class="text-ink-gray-5">{{ row.label }}</dt>
+							<dd class="text-ink-gray-9">
 								{{ show(row, c.kpis[row.key]) }}
 								<span
 									v-if="delta(row, c.kpis[row.key])"
@@ -90,10 +91,11 @@ function delta(row, value) {
 					<Button
 						class="mt-3 w-full"
 						variant="solid"
+						theme="gray"
+						label="Use this plan"
 						:disabled="busy"
 						@click="emit('use', c.index)"
-						>Use this plan</Button
-					>
+					/>
 				</article>
 			</div>
 		</template>

@@ -31,11 +31,12 @@ export function textOn(hex) {
 
 export const colorFor = (index, own) => own || PALETTE[index % PALETTE.length];
 
+// Priority: an icon in the colour of its weight, beside the word in gray.
 export const PRIORITY_STYLE = {
-	Low: { label: "Low", cls: "text-rw-ink-3" },
-	Normal: { label: "Normal", cls: "text-rw-ink-2" },
-	High: { label: "High", cls: "text-rw-amber-ink" },
-	Urgent: { label: "Urgent", cls: "text-rw-red-ink" },
+	Low: { label: "Low", cls: "text-ink-gray-4", icon: "lucide-chevron-down" },
+	Normal: { label: "Normal", cls: "text-ink-gray-5", icon: "lucide-equal" },
+	High: { label: "High", cls: "text-ink-amber-6", icon: "lucide-chevrons-up" },
+	Urgent: { label: "Urgent", cls: "text-ink-red-5", icon: "lucide-circle-alert" },
 };
 
 // Plain words for reason codes, shown in the Not planned panel.
@@ -53,3 +54,29 @@ export const REASONS = {
 	UNASSIGNED: "Removed from the plan",
 	NEW: "Not planned yet",
 };
+
+export const REASON_ICON = {
+	NO_PIN: "lucide-map-pin-off",
+	ALREADY_STARTED: "lucide-user-check",
+	NO_SKILL: "lucide-graduation-cap",
+	NO_VEHICLE: "lucide-truck",
+	NO_ROAD: "lucide-route-off",
+	OUTSIDE_HOURS: "lucide-clock-alert",
+	DOES_NOT_FIT: "lucide-hourglass",
+	DOES_NOT_FIT_HORIZON: "lucide-calendar-x",
+	NOBODY_WORKING: "lucide-calendar-off",
+	NOT_WORTH_IT: "lucide-fuel",
+	UNASSIGNED: "lucide-circle-minus",
+	NEW: "lucide-inbox",
+};
+
+// Live status of a stop, as a Badge theme.
+export const statusTheme = (s) =>
+	({
+		Done: "green",
+		"On the way": "blue",
+		Arrived: "blue",
+		"On site": "blue",
+		"Could not do": "red",
+		"Not planned": "amber",
+	}[s] || "gray");

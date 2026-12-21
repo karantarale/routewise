@@ -1,6 +1,9 @@
 <script setup>
+import { Badge, Progress, Tooltip } from "frappe-ui";
+import { computed } from "vue";
 import { fmtDist, fmtDuration } from "@/lib/time";
-defineProps({
+
+const props = defineProps({
 	plan: Object,
 	progress: Object,
 	busy: Boolean,
@@ -13,83 +16,95 @@ const PHASES = {
 	save: "Saving the plan",
 	draw: "Drawing roads",
 };
+const roadTimes = computed(() => ["Roads", "Times only"].includes(props.plan?.road_source));
+const status = computed(() => {
+	const s = props.plan?.status;
+	if (s === "Published") return { label: "Published", theme: "green" };
+	if (s === "Failed") return { label: "Failed", theme: "red" };
+	if (props.plan?.jobs_planned) return { label: "Draft", theme: "gray" };
+	return null;
+});
 </script>
 
 <template>
-	<div class="border-b border-rw-border bg-rw-surface">
-		<div v-if="busy" class="px-3 py-1.5" role="status" aria-live="polite">
-			<div class="mb-1 flex justify-between text-xs text-rw-ink-2">
-				<span>{{ PHASES[progress?.phase] || "Starting" }}…</span
-				><span v-if="progress?.elapsed">{{ progress.elapsed }} s</span>
-			</div>
-			<div class="h-1.5 overflow-hidden rounded-full bg-rw-surface-3">
-				<div
-					class="h-full rounded-full bg-rw-accent transition-all duration-700"
-					:style="{ width: (progress?.pct || 3) + '%' }"
-				/>
-			</div>
-		</div>
+	<div class="shrink-0 border-b border-outline-gray-1">
 		<div
-			v-else-if="plan"
-			class="flex flex-wrap items-center gap-x-6 gap-y-1 px-3 py-1.5 text-xs text-rw-ink-2"
+			v-if="busy"
+			class="flex items-center gap-4 px-3 py-3 sm:px-5"
+			role="status"
+			aria-live="polite"
 		>
-			<dl class="flex flex-wrap items-center gap-x-6 gap-y-1">
-				<div>
-					<dt class="inline">Planned</dt>
-					<dd class="inline font-semibold text-rw-ink">
-						{{ plan.jobs_planned }}/{{ plan.jobs_total }}
+			<span class="shrink-0 text-base text-ink-gray-7"
+				>{{ PHASES[progress?.phase] || "Starting" }}…</span
+			>
+			<Progress :value="progress?.pct || 3" size="md" class="flex-1" />
+			<span v-if="progress?.elapsed" class="shrink-0 text-sm tabular-nums text-ink-gray-5"
+				>{{ progress.elapsed }} s</span
+			>
+		</div>
+		<div v-else-if="plan" class="flex items-center overflow-x-auto">
+			<dl class="flex shrink-0 divide-x divide-outline-gray-2">
+				<div class="px-3 py-2 sm:px-5">
+					<dt class="text-xs text-ink-gray-5">Planned</dt>
+					<dd class="mt-0.5 text-lg-semibold tabular-nums text-ink-gray-9">
+						{{ plan.jobs_planned
+						}}<span class="text-ink-gray-5">/{{ plan.jobs_total }}</span>
 					</dd>
 				</div>
-				<div>
-					<dt class="inline">Driving</dt>
-					<dd class="inline font-semibold text-rw-ink">
-						{{ fmtDuration(plan.drive_min) }} · {{ fmtDist(plan.drive_km) }}
+				<div class="px-3 py-2 sm:px-5">
+					<dt class="text-xs text-ink-gray-5">Driving</dt>
+					<dd class="mt-0.5 whitespace-nowrap text-lg-semibold tabular-nums text-ink-gray-9">
+						{{ fmtDuration(plan.drive_min) }}
 					</dd>
 				</div>
-				<div>
-					<dt class="inline">Overtime</dt>
-					<dd class="inline font-semibold text-rw-ink">
+				<div class="px-3 py-2 sm:px-5">
+					<dt class="text-xs text-ink-gray-5">Distance</dt>
+					<dd class="mt-0.5 whitespace-nowrap text-lg-semibold tabular-nums text-ink-gray-9">
+						{{ fmtDist(plan.drive_km) }}
+					</dd>
+				</div>
+				<div class="px-3 py-2 sm:px-5">
+					<dt class="text-xs text-ink-gray-5">Overtime</dt>
+					<dd
+						class="mt-0.5 whitespace-nowrap text-lg-semibold tabular-nums"
+						:class="plan.overtime_min ? 'text-ink-red-5' : 'text-ink-gray-9'"
+					>
 						{{ fmtDuration(plan.overtime_min) }}
 					</dd>
 				</div>
-				<div>
-					<dt class="inline">Busy</dt>
-					<dd class="inline font-semibold text-rw-ink">
+				<div class="px-3 py-2 sm:px-5">
+					<dt class="text-xs text-ink-gray-5">Day filled</dt>
+					<dd class="mt-0.5 text-lg-semibold tabular-nums text-ink-gray-9">
 						{{ Math.round(plan.utilization_pct || 0) }}%
 					</dd>
 				</div>
 			</dl>
-			<span
-				v-if="plan.status === 'Published'"
-				class="rounded-full bg-rw-green-soft px-2 py-0.5 font-medium text-rw-green-ink"
-				>Published</span
-			>
-			<span
-				v-if="plan.status === 'Failed'"
-				class="rounded-full bg-rw-red-soft px-2 py-0.5 font-medium text-rw-red-ink"
-				:title="plan.last_error"
-				>Failed</span
-			>
-			<span
-				v-if="traffic.length"
-				class="rounded-full bg-rw-amber-soft px-2 py-0.5 font-medium text-rw-amber-ink"
-				title="Drives are slowed at the rush hours set in Settings > Traffic"
-				>Traffic</span
-			>
-			<span
-				v-if="plan.road_source"
-				class="ml-auto"
-				:class="
-					['Roads', 'Times only'].includes(plan.road_source)
-						? 'text-rw-green-ink'
-						: 'text-rw-amber-ink'
-				"
-				>{{
-					["Roads", "Times only"].includes(plan.road_source)
-						? "Road times"
-						: "Estimated times"
-				}}</span
-			>
+			<div class="ml-auto flex shrink-0 items-center gap-2 px-3 sm:px-5">
+				<Badge
+					v-if="status"
+					:label="status.label"
+					:theme="status.theme"
+					variant="subtle"
+					:title="plan.status === 'Failed' ? plan.last_error : undefined"
+				/>
+				<Tooltip
+					v-if="traffic.length"
+					text="Drives are slower at the rush hours set in Settings, Traffic"
+				>
+					<Badge label="Rush-hour traffic" theme="amber" variant="subtle" class="max-lg:hidden" />
+				</Tooltip>
+				<span
+					v-if="plan.road_source"
+					class="flex items-center gap-1.5 whitespace-nowrap text-sm text-ink-gray-5 max-lg:hidden"
+				>
+					<span
+						class="size-1.5 rounded-full"
+						:class="roadTimes ? 'bg-surface-green-7' : 'bg-surface-amber-7'"
+						aria-hidden="true"
+					/>
+					{{ roadTimes ? "Road times" : "Estimated times" }}
+				</span>
+			</div>
 		</div>
 	</div>
 </template>
