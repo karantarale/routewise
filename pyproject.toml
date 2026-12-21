@@ -20,6 +20,12 @@ erpnext = ">=16.0.0,<17.0.0"
 requires = ["flit_core >=4.2.0,<5"]
 build-backend = "flit_core.buildapi"
 
+# The frontend that `yarn build` makes. Pilot builds it for the prebuilt assets of each release.
+[tool.bench.assets]
+build_dir = "./frontend"
+out_dir = "../routewise/public/frontend"
+index_html_path = "../routewise/www/routewise.html"
+
 # These dependencies are only installed when developer mode is enabled
 [tool.bench.dev-dependencies]
 # package_name = "~=1.1.0"
