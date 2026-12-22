@@ -11,6 +11,18 @@ Every endpoint is a whitelisted method, called as `/api/method/<dotted path>`. E
 | `open_plan` | POST | `date`, `depot` | The plan name for the day. Makes the plan when missing. |
 | `day_strip` | GET | `start` (default today), `days` (default 14, at most 62), `depot` | Per day: jobs, hours used, plan state, holiday |
 
+## Lists (`routewise.api.jobs`)
+
+Read data for the Service jobs, Job and Technicians pages. Changes go through `routewise.api.edit`.
+
+| Method | HTTP | Arguments | Returns |
+|---|---|---|---|
+| `list_jobs` | GET | `date`, `depot` (optional) | `jobs` (not Cancelled) with customer, technician, address, arrival and the screen status `live`, the day's `plan` (`name`, `revision`, `status`) or null, and the active `technicians`. `live` is one of Not planned, Planned, Scheduled, On the way, On site, Done, Could not do. |
+| `get_job` | GET | `name` | `job`, `plan`, `route` (the stop before and after on the route, or null), `proof` (`photos`, `signed`), `activity` (made, comments, and Version changes of status, technician and job date), and `siblings` (`prev`, `next` in the day list) |
+| `list_technicians` | GET | `date`, `depot` (optional) | Each technician with skills, working hours (own or from Settings), and `route` for the day (`jobs`, `overtime_min`, `drive_min`, `start_time`, `end_time`, `status`, `load`) or null. `load` 1.0 is the whole shift. |
+
+Each method checks read permission on Service Job or Technician.
+
 ## Plan runs (`routewise.api.plan`)
 
 | Method | HTTP | Arguments | Notes |

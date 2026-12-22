@@ -28,7 +28,7 @@ Do these steps on the day before, in the afternoon.
 2. In Desk, add Unavailability records for the time off of tomorrow. See [Technicians](routewise-technicians.md).
 3. Open **Dispatch** and click tomorrow in the day strip.
 4. Read the bar of tomorrow. If it is red, the day has more job hours than technician hours.
-5. If the day is too full, click **...** > **Plan the next 3 days together**.
+5. If the day is too full, click **More actions** > **Plan the next 3 days together**.
 
 If **Plan tomorrow automatically** is on, RouteWise makes the plan in the evening. Check it the next morning. See [Automation](routewise-automation.md).
 
@@ -43,11 +43,11 @@ If **Plan tomorrow automatically** is on, RouteWise makes the plan in the evenin
 
 1. Read the **Not planned** panel.
 2. If a card shows **No map pin**, click **Fix address** and set the pin. Then click **Re-plan**.
-3. If a card shows **Put it there**, decide if the extra driving is acceptable. Click **Put it there** to accept.
-4. Read the figures bar. Check **Overtime** and **Busy**.
-5. If the plan shows **Estimated times**, click **...** > **Redraw roads (travel times were estimated)** when the road service is back.
+3. If a card shows **Put with (technician)**, hold the pointer on it to see the extra minutes. Click it to accept.
+4. Read the figures bar. Check **Overtime** and **Day filled**.
+5. If the plan shows **Estimated times**, click **More actions** > **Redraw roads** when the road service is back.
 6. Drag jobs to correct the routes. Lock the jobs that must not move.
-7. If you are not sure about the style, click **...** > **Compare plans (try every style)**. Click **Use this plan** on the best card.
+7. If you are not sure about the style, click **More actions** > **Compare plans**. Click **Use this plan** on the best card.
 
 ### 5.4 Publish
 
@@ -64,7 +64,7 @@ The technicians get an email and see the route in the app. If customer updates a
 3. Watch the dots on the map. They show where the technicians are while the app is open.
 4. If a technician reports **Running late**, the stop shows the minutes late.
 5. If a job must move, drag it and click **Re-publish**.
-6. If a customer calls, open the job card and click **Tracking link**. Send the link to the customer.
+6. If a customer calls, open the job card and click **More actions** > **Copy tracking link**. Send the link to the customer.
 7. If an update from a technician is refused, the technician sees it in the app. Ask the technician for the details and correct the job in Desk.
 
 ### 5.6 After the Day

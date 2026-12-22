@@ -15,9 +15,9 @@ Managers and dispatchers use this page after the working days, for example each 
 
 ## 4. Open the Page
 
-1. Open `/routewise/insights`, or click **Insights** in the RouteWise top bar.
-2. Select the **Range**: **7 days**, **30 days** or **90 days**. The range ends today.
-3. Select the **Depot**, or **All depots**.
+1. Open `/routewise/insights`, or click **Insights** in the RouteWise sidebar.
+2. In the header, click **7 days**, **30 days** or **90 days**. The range ends today.
+3. In the header, select the depot, or **All depots**.
 
 📷 Screenshot placeholder: the Insights page with the figures, the chart and the technician table.
 
