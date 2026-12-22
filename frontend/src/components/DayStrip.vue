@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { addDays, fmtDay, isoDay } from "@/lib/time";
 import { Button } from "frappe-ui";
 
@@ -11,7 +11,7 @@ const props = defineProps({
 });
 const emit = defineEmits(["pick", "shift"]);
 
-const today = isoDay(new Date());
+const today = ref(isoDay(new Date()));
 const byDate = computed(() => Object.fromEntries((props.days || []).map((d) => [d.date, d])));
 const cells = computed(() =>
 	Array.from({ length: props.cols }, (_, i) => {
@@ -46,6 +46,15 @@ watch(
 function weekStart(iso) {
 	const d = new Date(`${iso}T12:00:00`);
 	return addDays(iso, -((d.getDay() + 6) % 7));
+}
+
+// The day can already be today while the strip shows other weeks, so move the strip too.
+// Read the clock again: the page can stay open past midnight.
+function goToday() {
+	today.value = isoDay(new Date());
+	if (today.value < props.start || today.value > end.value)
+		emit("shift", weekStart(today.value));
+	if (today.value !== props.current) emit("pick", today.value);
 }
 
 const load = (d) =>
@@ -85,7 +94,7 @@ const label = (d) =>
 					aria-label="Previous weeks"
 					@click="emit('shift', addDays(start, -7))"
 				/>
-				<Button variant="ghost" size="sm" label="Today" @click="emit('pick', today)" />
+				<Button variant="ghost" size="sm" label="Today" @click="goToday" />
 				<Button
 					variant="ghost"
 					size="sm"
