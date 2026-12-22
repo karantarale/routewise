@@ -31,7 +31,7 @@ Find the message in the tables below. The tables follow the area of RouteWise.
 | Pins stay **Not set** | No address search service answers. RouteWise tries again every 10 minutes. Set your own search server, or place the pins by hand. |
 | Valhalla does not start, or the test reaches another program | Port 8002 is in use by a second Frappe bench. Map Valhalla to another port, for example `-p 127.0.0.1:8902:8002`. |
 | Customers or technicians get no email | The site has no default outgoing Email Account. Add one. |
-| The plan shows **Estimated times** | The road service did not answer for some pairs. Click **...** > **Redraw roads** when the service is back. |
+| The plan shows **Estimated times** | The road service did not answer for some pairs. Click **More actions** > **Redraw roads** when the service is back. |
 
 ### 5.2 Setup and Settings
 

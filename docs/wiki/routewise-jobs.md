@@ -17,6 +17,7 @@ Dispatchers and managers make jobs each day. Office staff can make them from Sal
 ## 4. Open the Page
 
 - In Desk, open the **RouteWise** sidebar and click **Service Job**.
+- On the RouteWise pages, click **Service jobs** in the sidebar. This page lists the jobs of one day. See section 5.8.
 - On the Dispatch screen, a day with no jobs shows **Add a job**.
 
 The Service Job form has three tabs:
@@ -134,7 +135,7 @@ To look up a pin now, do these steps:
 
 1. Open the Address, Depot, Technician or Service Job in Desk.
 2. Click **RouteWise > Set map pin**. The pin page `/routewise/pin` opens in a new tab.
-3. Optional: type in **Search to jump to a place…** and select a result.
+3. Optional: type in **Search to jump to a place** and select a result.
 4. Click the map to place the pin.
 5. Drag the pin to the exact place.
 6. Click **Save pin**.
@@ -150,6 +151,71 @@ A pin that you set on the pin page has the status Manual. RouteWise copies the p
 |---|---|
 | **RouteWise > Show on map** | Opens Dispatch on the job date and the depot, with the job open. |
 | **RouteWise > Set map pin** | Opens the pin page for the address of the job. |
+
+### 5.8 See the Jobs of a Day
+
+1. Click **Service jobs** in the RouteWise sidebar, or open `/routewise/jobs`.
+2. Use the arrows next to the date to go to the previous or next day. Click the date to go to today.
+3. If the site has more than one depot, select the depot, or **All depots**.
+
+The page opens on the day and the depot that Dispatch shows. The list shows the customer, the job number, the job type, the duration, the address, the technician, the arrival time, the priority and the status. The arrival time is red when the technician runs late.
+
+The status of a job is one of these:
+
+| Status | Meaning |
+|---|---|
+| **Not planned** | The job is on no route. |
+| **Planned** | The job is on a route that is not published. |
+| **Scheduled** | The job is on a published route. |
+| **On the way**, **On site** | The technician reported it in the app. |
+| **Done**, **Could not do** | The technician finished the job. |
+
+To find jobs:
+
+| Control | What it does |
+|---|---|
+| **All**, **Not planned**, **Open** | Shows all jobs, the jobs without a route, or the jobs that are not finished. Each tab shows the count. |
+| **Search jobs** | Finds a customer, a job number, a job type or an address. |
+| **Priority** | Shows one priority only. |
+| **Technician** | Shows the jobs of one technician only. |
+| **Clear filters** | Removes the search and the filters. |
+
+Click **New job** to make a job for the day in Desk. Click **Dispatch** to open the day on the Dispatch screen.
+
+📷 Screenshot placeholder: the Service jobs page with the list of the day.
+
+### 5.9 Open a Job
+
+1. On the **Service jobs** page, click a job. The job page opens.
+2. Use the up and down arrows in the header to go to the previous or next job of the day.
+
+The right side shows the customer, the address, **Schedule** and **Job**. On a phone, it shows first.
+
+| Item | What it does |
+|---|---|
+| **Call** | Calls the contact phone. |
+| **Map** | Opens the place in Google Maps in a new tab. |
+| Link button | Copies the link of the customer tracking page. |
+| **Technician** | Moves the job to another technician, or gives a technician to a job without a route. Click **Remove from plan** to take the job off its route. |
+| **Lock**, **Unlock** | Keeps the job with its technician and in its order when you click **Re-plan**. |
+| **From** | Opens the Sales Order that made the job. |
+
+The **Technician** menu and **Lock** show only when the day has a plan that is not planning now. A change follows the same rules as a change on the Dispatch screen. See [Dispatch](routewise-dispatch.md), section 5.6.
+
+The **Activity** tab shows these items:
+
+1. The progress of the job: Scheduled, On the way, On site, Done.
+2. The stop before and after the job on the route of the technician. Click a stop to open its job.
+3. **What to do**: the description of the job.
+4. **Technician's notes**: the notes from the app.
+5. The history: who made the job, the comments, and each change of status, technician or date.
+6. **Add a comment**. Type the comment and click **Comment**. The comment also shows on the Service Job form in Desk.
+
+The **Proof** tab shows how many photos and signatures the technician added. Click **See them in Desk** to open them.
+
+Click **More actions** (the three dots) in the header for **Show on Dispatch**, **Open in Desk**, **Open (Sales Order)** and **Copy tracking link**.
+
+📷 Screenshot placeholder: the job page with the Activity tab and the Schedule.
 
 ## 6. Troubleshooting
 

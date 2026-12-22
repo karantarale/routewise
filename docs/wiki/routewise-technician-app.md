@@ -23,17 +23,19 @@ The app has three screens:
 
 | Screen | What it shows |
 |---|---|
-| Today | The day and the jobs done, the map, the **Next stop** card, and the list of all stops |
-| Stop | The job details, **Running late?**, **Notes**, **Add photo**, **Signature**, and the status buttons |
+| Today | The map, the jobs done, the **Next stop** card, and the **Route** list of all stops |
+| Stop | The job details, **Navigate**, **Directions**, **Running late**, **Notes**, **Proof**, and the status buttons at the bottom |
 | Directions | The turn-by-turn steps of the drive to the stop |
 
-The top bar of Today shows these items:
+The header of Today shows these items:
 
 | Item | Meaning |
 |---|---|
 | **Offline** | The phone has no signal. The app shows your last copy of the route. |
-| **(n) to sync** | Updates wait in the queue. The app sends them when it has signal. |
+| **(n) to send** | Updates wait in the queue. The app sends them when it has signal. |
 | **Sign out** button | Signs you out of the app. |
+
+On a computer, the app shows in a phone-sized frame.
 
 📷 Screenshot placeholder: the Today screen with the map, the Next stop card and the stop list.
 
@@ -58,9 +60,10 @@ The app opens from the home screen like other apps.
 ### 5.3 Start the Day
 
 1. Open the app.
-2. If the app shows **Dispatch sent you this route. Check the stops.**, read the stops and tap **OK**.
-3. Read the **Next stop** card: the customer, the address, the arrival time, the drive time and the time window.
-4. Allow location access when the phone asks. The dispatcher then sees where you are. Without it, the app still works.
+2. If the app shows **Dispatch sent you a new route. Check the stops.**, read the stops and tap **OK**.
+3. Read the card **(n) of (n) done**. It also shows **Back by** and the time that the route ends.
+4. Read the **Next stop** card: the customer, the address, the drive time, the distance, the time window and the arrival time.
+5. Allow location access when the phone asks. The dispatcher then sees where you are. Without it, the app still works.
 
 If you have no route today, the app shows your next published route. If you have no route at all, it shows **No route today**. The page updates by itself.
 
@@ -71,15 +74,15 @@ If you have no route today, the app shows your next published route. If you have
 3. Tap **Google Maps**, **Apple Maps** or **Waze**. The map app opens with the stop as destination.
 4. When you arrive, tap **I have arrived**.
 
-To see the steps of the drive in RouteWise, open the stop and tap **Directions**. To call the customer, tap **Call**.
+To see the steps of the drive in RouteWise, open the stop and tap **Directions**. To call the customer, tap **Call** on the **Next stop** card, or the phone button in the header of the stop.
 
 ### 5.5 Finish a Job
 
-1. Tap **Finish job** on the **Next stop** card, or tap the stop in the list.
+1. Tap **Finish job** on the **Next stop** card, or tap the stop in the **Route** list.
 2. Optional: type what you did in **Notes**.
-3. Optional: tap **Add photo** and take a photo. Do this again for more photos.
-4. Optional: tap **Signature**. Type the **Name of the person who signs**. Let the customer sign in the box.
-5. Tap **Done**.
+3. Optional: under **Proof**, tap **Add photo** and take a photo. Do this again for more photos.
+4. Optional: under **Proof**, tap **Signature**. Type the **Name of the person who signs**. Let the customer sign in the box.
+5. Tap **Done** at the bottom of the screen.
 
 The signature is saved when you tap **Done**. If you tap **Done** with no note, the job keeps its existing notes.
 
@@ -93,16 +96,17 @@ Photo rules:
 
 1. Open the stop.
 2. Optional: type the details in **Notes**.
-3. Tap **Could not do**.
-4. Under **Why?**, tap a reason: **Customer not home**, **Cannot access the site**, **Missing parts**, **Needs another visit**, or **Other**.
-5. Tap **Confirm**.
+3. Tap **Could not do it**. The panel **Why could you not do it?** opens.
+4. Tap a reason: **Customer not home**, **Cannot access the site**, **Missing parts**, **Needs another visit**, or **Other**.
+5. Tap **Save: could not do**.
 
 RouteWise saves the reason and your note on the job.
 
 ### 5.7 Report That You Are Late
 
 1. Open the stop.
-2. Under **Running late?**, tap **15 min**, **30 min** or **60 min**.
+2. Tap **Running late**.
+3. Tap **15 min late**, **30 min late** or **60 min late**.
 
 The Dispatch screen shows the minutes late. The tracking page of the customer moves the arrival window by the same time. Without signal, the app keeps the update and sends it later.
 
@@ -111,9 +115,9 @@ The Dispatch screen shows the minutes late. The tracking page of the customer mo
 | Button | Stop status | Job status |
 |---|---|---|
 | **On my way** | On the way | On the way |
-| **I have arrived** | Arrived | In progress. The time is the actual start. |
+| **I have arrived** | Arrived. The app shows **On site**. | In progress. The time is the actual start. |
 | **Done** | Done | Done. The time is the actual end. |
-| **Could not do** | Could not do | Could not do, with the reason. |
+| **Could not do it** | Could not do | Could not do, with the reason. |
 
 - A stop status only moves forward: On the way, then Arrived, then Done or Could not do.
 - Done and Could not do are final.
@@ -125,7 +129,7 @@ The Dispatch screen shows the minutes late. The tracking page of the customer mo
 The app works without signal. It does these things:
 
 1. It shows your last copy of the route and the badge **Offline**.
-2. It keeps each status change, photo, signature and late report in a queue on the phone. The badge **(n) to sync** shows the number.
+2. It keeps each status change, photo, signature and late report in a queue on the phone. The badge **(n) to send** shows the number.
 3. It sends the queue in order when the signal comes back. It also tries every minute.
 4. It saves the time of each tap. The server uses that time, not the time of sending.
 
@@ -138,7 +142,7 @@ Rules of the queue:
 
 ### 5.10 Read Refused Updates
 
-If the server refuses an update, the app shows a red line, for example "1 update was not accepted. Tell dispatch."
+If the server refuses an update, the app shows a red box, for example "1 update was not accepted. Tell dispatch."
 
 1. Tap **Show** to see the list.
 2. Read the job and the reason of each refused update.
@@ -148,7 +152,7 @@ If the server refuses an update, the app shows a red line, for example "1 update
 ### 5.11 Sign Out
 
 1. Make sure that the phone has signal.
-2. Tap the **Sign out** button in the top bar.
+2. Tap the **Sign out** button in the header of Today.
 
 The app removes your route copy and its offline pages from the phone. Updates that were not sent stay. The app sends them after your next login.
 
@@ -165,7 +169,7 @@ The app removes your route copy and its offline pages from the phone. Updates th
 | Only JPEG and PNG pictures are accepted. | Take the photo with the camera of the app. |
 | The picture is too large. | The picture is over 3 MB. Take the photo again with **Add photo**. |
 | That picture could not be read. | Take the photo again. |
-| Pick a reason first. | Tap a reason under **Why?** before **Confirm**. |
+| **Save: could not do** does not work | Tap a reason first. The button is off until you pick one. |
 | You are offline. Sign out when you have signal. | Wait for signal, then sign out. |
 | The app does not install, or does not work offline | The site does not use HTTPS. Tell the administrator. |
 | The dispatcher does not see your position | Location access is off, or the app is closed. Allow location access and keep the app open. |

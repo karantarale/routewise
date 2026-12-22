@@ -48,6 +48,7 @@ problem, solution = plan(LINE, [tech("A")], [job("J1", 1), job("J2", 2, window=(
 | `test_compare.py` | Compare plans: summary, plan unchanged, apply, undo, stale and expired |
 | `test_week_flow.py` | Plan week: plans per day, dates kept, spill, urgent first day, moved jobs stay, published day left alone, no job on two days |
 | `test_board.py` | Day strip, Plan other days, board traffic |
+| `test_jobs_api.py` | Service jobs, Job and Technicians read APIs |
 | `test_auto_and_leave.py` | Automatic plan for tomorrow, HRMS leave |
 | `test_technician_and_setup.py` | `TechnicianCase` fixtures, technician app endpoints, permissions of technicians and staff, publish and pins, setup access, edits keep progress, pin lookups |
 | `test_tech_api.py` | `TestStopByJob`: a status, a delay or proof sent with `job` reaches the job's stop after a route edit. A job on another route or an unpublished route is not found. |

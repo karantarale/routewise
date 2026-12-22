@@ -19,6 +19,8 @@ A RouteWise Manager sets up technicians. A dispatcher can change technicians and
 1. In Desk, open the **RouteWise** sidebar.
 2. Click **Technician**, **Vehicle Type** or **Unavailability**.
 
+To see all technicians and how full their day is, click **Technicians** in the RouteWise sidebar. See section 5.10.
+
 The Technician form has two tabs:
 
 | Tab | Contents |
@@ -158,6 +160,28 @@ RouteWise reads each approved and submitted Leave Application of the employee. A
 5. Click **Save**.
 
 The column **Note** shows why a technician does not work, for example "Not working (holiday or unavailable)".
+
+### 5.10 See How Full Each Day Is
+
+1. Click **Technicians** in the RouteWise sidebar, or open `/routewise/technicians`.
+2. Use the arrows next to the date to go to the previous or next day.
+3. If the site has more than one depot, select the depot, or **All depots**.
+
+The list shows each technician with these items:
+
+| Column | What it shows |
+|---|---|
+| **Technician** | The name, the depot and the vehicle type. **No app login** means the technician has no **User**. **Inactive** means **Active** is off. |
+| **Skills** | The first two skills. Hold the pointer on **+(n)** to see the others. |
+| **Hours** | The working hours: the own hours of the technician, or the hours in RouteWise Settings. |
+| **Jobs** | The jobs on the route of the day. |
+| **Day** | How full the route is, as a share of the working hours. A red **+(time)** is overtime. Hold the pointer on the bar to see the start, the end, the driving and the route status. |
+
+A technician without a route on the day shows **No route**. Click a technician with a route to open the day on the Dispatch screen with that route in focus.
+
+Click **New technician** to add a technician in Desk.
+
+📷 Screenshot placeholder: the Technicians page with the day of each technician.
 
 ## 6. Troubleshooting
 

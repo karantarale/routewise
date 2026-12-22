@@ -214,7 +214,7 @@ The Dispatch screen shows a **Traffic** label, and the timeline shows the rush h
 | HERE refused the API key. (...) | Check the key, and that Matrix Routing is on for it. |
 | Add at least two depots or jobs with a map pin before asking HERE. | Typical traffic needs sample places. Add depots or pinned jobs. |
 | The Google map key is the same as the server key, so it was not used. | Type a separate key in **Google key for the map**. |
-| The plan shows **Partly estimated** | The road service did not answer for some pairs. Click **Redraw roads** in the **...** menu when the service is back. |
+| The plan shows **Estimated times** | The road service did not answer for some pairs. Click **More actions** > **Redraw roads** when the service is back. |
 
 ## 7. Important Notes
 

@@ -18,7 +18,7 @@ RouteWise Dispatchers and RouteWise Managers use this screen each day.
 
 Open the Dispatch screen in one of these ways:
 
-- Click **Dispatch** in the RouteWise top bar, or open `/routewise/dispatch`.
+- Click **Dispatch** in the RouteWise sidebar, or open `/routewise/dispatch`.
 - In Desk, click **Dispatch** in the RouteWise sidebar.
 - On a Route Plan form, click **Open in Dispatch**.
 - On a Service Job form, click **RouteWise > Show on map**. The job opens on its day.
@@ -30,17 +30,17 @@ The screen has these parts:
 
 | Part | What it shows |
 |---|---|
-| Toolbar | Day, depot, planning style, search, undo and redo, the plan buttons, and the **...** menu |
+| Header | Day, depot, search, undo and redo, the **More actions** menu, the planning style and the plan buttons |
 | Day strip | 14 days. Each day shows its jobs, how full it is, and the state of its plan. |
-| Figures bar | **Planned**, **Driving**, **Overtime**, **Busy**, the plan state, **Traffic**, and **Road times** or **Estimated times**. During a run, it shows the progress bar. |
+| Figures bar | **Planned**, **Driving**, **Distance**, **Overtime**, **Day filled**, the plan state, **Rush-hour traffic**, and **Road times** or **Estimated times**. During a run, it shows the progress bar. |
 | Technician list (left) | One list for each technician, with the stops in order |
 | Map (center) | One color for each technician. A dashed line is an estimate. |
 | Not planned panel (right) | The jobs without a route, grouped by reason |
 | Timeline (bottom) | One row for each technician, with working hours, overtime, rush hours, drives, jobs and breaks. It shows after the first plan. |
 
-On a screen narrower than 1180 pixels, the screen shows one pane at a time. Use the tabs **Map**, **Technicians**, **Not planned** and **Timeline**.
+On a screen narrower than 1180 pixels, the screen shows one pane at a time. Use the tabs **Map**, **Technicians**, **Not planned** and **Timeline**. The search box and the planning style move into the **More actions** menu.
 
-📷 Screenshot placeholder: the Dispatch screen with the toolbar, the day strip, the map, both side panels and the timeline.
+📷 Screenshot placeholder: the Dispatch screen with the header, the day strip, the map, both side panels and the timeline.
 
 ## 5. Procedure
 
@@ -48,7 +48,7 @@ On a screen narrower than 1180 pixels, the screen shows one pane at a time. Use 
 
 1. Click the left or right arrow next to the date to go to the previous or next day.
 2. You can also click a day in the day strip.
-3. If the site has more than one depot, select the depot in the toolbar.
+3. If the site has more than one depot, select the depot in the header.
 
 ### 5.2 Read the Day Strip
 
@@ -62,7 +62,7 @@ The day strip shows 14 days from a Monday. On a narrow screen it shows 7 days.
 | Bar | Job hours against technician hours. Green: below 85 %. Amber: 85 % or more. Red: 100 % or more. |
 | Dot | The plan state. Green: Published. Blue: Planned, not published. Amber: Planning now. Red: Planning failed. Gray: Not planned yet. |
 
-To hide or show the strip, click **...** > **Day strip**.
+To hide or show the strip, click **More actions** > **Day strip**.
 
 ### 5.3 Plan the Day
 
@@ -73,11 +73,11 @@ To hide or show the strip, click **...** > **Day strip**.
 
 To stop a run, click **Cancel**. The plan then keeps the best result found so far.
 
-After the first plan, the toolbar shows **Re-plan** and **Publish** in place of **Plan day**.
+After the first plan, the header shows **Re-plan** and **Publish** in place of **Plan day**.
 
 ### 5.4 Read the Result
 
-1. Read the figures bar: **Planned** (jobs on a route, out of all jobs), **Driving**, **Overtime**, and **Busy** (work and driving as a share of the working hours).
+1. Read the figures bar: **Planned** (jobs on a route, out of all jobs), **Driving**, **Distance**, **Overtime**, and **Day filled** (work and driving as a share of the working hours). **Overtime** is red when it is more than zero.
 2. Read **Road times** or **Estimated times**. **Estimated times** means that some times are straight-line estimates.
 3. Click a technician in the list to see only that route on the map.
 4. Read the **Not planned** panel. Each card gives the reason. See [Planning Rules](routewise-planning-rules.md).
@@ -85,18 +85,20 @@ After the first plan, the toolbar shows **Re-plan** and **Publish** in place of 
 
 ### 5.5 Use the Job Card
 
-The job card shows the customer, the job number, the job type, the priority, **Technician**, **Arrives**, **Window**, **Progress**, **Skills** and **Warning**.
+The job card opens on the right side of the map. It shows the technician, the customer, the job number, the job type, **Status**, **Arrive**, **Window**, **Duration**, **Priority** and **Skills**. **Status** also shows the minutes late, if the technician runs late.
 
 | Action | What it does |
 |---|---|
-| **Lock** / **Unlock** | Keeps the job with its technician and in its order when you click **Re-plan**, or removes the lock. |
-| **Remove** | Takes the job off the route. It goes to **Not planned** with the reason **Removed from the plan**. |
-| **Move to…** | Moves the job to the selected technician, at the best place. |
-| **Tracking link** | Copies the link of the customer tracking page. The link is saved and stays the same. |
-| **Open** | Opens the Service Job in Desk. |
-| Phone icon | Calls the contact phone. |
+| **Move to** | Moves the job to the selected technician, at the best place. For a job without a route, the button is **Place with**. |
+| Lock button | Keeps the job with its technician and in its order when you click **Re-plan**. Click it again to unlock. |
+| **More actions** > **Open in Desk** | Opens the Service Job in Desk. |
+| **More actions** > **Copy tracking link** | Copies the link of the customer tracking page. The link is saved and stays the same. |
+| **More actions** > **Call** | Calls the contact phone. |
+| **More actions** > **Remove from plan** | Takes the job off the route. It goes to **Not planned** with the reason **Removed from the plan**. |
 
 While a plan run is in progress, the job card shows no actions.
+
+To see the full job, open it from **Service jobs**. See [Jobs](routewise-jobs.md).
 
 ### 5.6 Change the Plan
 
@@ -105,10 +107,10 @@ While a plan run is in progress, the job card shows no actions.
 | Move a job | Drag it to another technician in the list, on the timeline, or onto a route on the map. |
 | Change the order | Drag it inside the list of one technician. |
 | Move many jobs | Hold Shift and drag a box on the map. Then drag one of the selected jobs. |
-| Put a not-planned job in the best place | Click **Put it there** on its card. The card shows the technician and the extra minutes. |
-| Remove a job | Drag it to the **Not planned** panel, or click **Remove** on the job card. |
-| Lock or unlock | Click the lock in the technician list, or use the job card. |
-| Undo or redo | Click the arrows in the toolbar, or press Ctrl+Z or Ctrl+Shift+Z. |
+| Put a not-planned job in the best place | Click **Put with (technician)** on its card. Hold the pointer on the button to see the extra minutes. |
+| Remove a job | Drag it to the **Not planned** panel, or click **More actions** > **Remove from plan** on the job card. |
+| Lock or unlock | Point to a stop in the technician list and click the lock, or use the job card. |
+| Undo or redo | Click the arrows in the header, or press Ctrl+Z or Ctrl+Shift+Z. |
 
 While you drag a job onto a route on the map, the map shows where it fits best.
 
@@ -137,16 +139,16 @@ RouteWise saves the change and adds a comment to the Route Plan that names the b
 - Drag a job to another row or another time to move it.
 - Click a technician name to focus that technician.
 - Click the arrow on the right to make the timeline taller or smaller.
-- To hide or show the timeline, click **...** > **Timeline**.
+- To hide or show the timeline, click **More actions** > **Timeline**.
 
 ### 5.9 See Where Everyone Is
 
-1. Click **Where is everyone?** on the map.
+1. Turn on the **Where is everyone?** switch on the map.
 2. Move the slider through the day, from 06:00 to 21:00.
 3. Read the dots. Each dot shows where a technician is planned to be at that time.
-4. Click the button again to turn it off.
+4. Turn off the switch to go back to the live map.
 
-When the slider is off, the map shows the live position of each technician who has the app open today. See [Technician App](routewise-technician-app.md).
+When the switch is off, the map shows the live position of each technician who has the app open today. See [Technician App](routewise-technician-app.md).
 
 ### 5.10 Use the Map Buttons
 
@@ -157,7 +159,7 @@ When the slider is off, the map shows the live position of each technician who h
 
 ### 5.11 Re-plan
 
-1. Change the planning style in the toolbar, add jobs, or change hours.
+1. Change the planning style next to **Re-plan**, add jobs, or change hours.
 2. Click **Re-plan**.
 
 **Re-plan** starts from the current routes. Locked jobs keep their technician and their order. A message "Style saved. Click Re-plan to apply it." shows after a style change.
@@ -176,28 +178,37 @@ Publish does these things:
 4. The open app of each technician shows that the route changed.
 5. If customer updates are on, each customer gets the arrival window. See [Customer Updates](routewise-customer-updates.md).
 
-After you publish, a change marks the route as changed. The toolbar shows **Re-publish**. Click it to send the changed routes. The others stay as they are.
+After you publish, a change marks the route as changed. The header shows **Re-publish**. Click it to send the changed routes. The others stay as they are.
 
-### 5.13 Use the More Menu
+### 5.13 Use the More Actions Menu
 
-Click **...** in the toolbar.
+Click **More actions** (the three dots) in the header. The menu has two groups.
+
+**Plan**
 
 | Item | Shows when | What it does |
 |---|---|---|
-| **Fill gaps (keep everything else)** | The plan has routes | Puts not-planned jobs into the current routes. Nothing else moves. |
-| **Compare plans (try every style)** | The plan has routes | Plans the day in each style and shows the results side by side. See section 5.14. |
-| **Unlock all jobs** | The plan has routes | Removes every lock of the plan. |
-| **Redraw roads (travel times were estimated)** | The plan shows Partly estimated | Gets the road lines again. Keeps every route as it is. |
+| **Fill gaps, keep the rest** | The plan has routes | Puts not-planned jobs into the current routes. Nothing else moves. |
+| **Compare plans** | The plan has routes | Plans the day in each style and shows the results side by side. See section 5.14. |
 | **Plan the (n) other days with jobs** | Always. Off when no other day needs a plan. | Plans each other day in the day strip that has jobs and no plan, or a Draft or Failed plan. |
 | **Plan the next 3 days together** | Always | Plans 3 days from this day in one run. See section 5.15. |
 | **Plan the next 7 days together** | Always | Plans 7 days from this day in one run. |
+
+**Board**
+
+| Item | Shows when | What it does |
+|---|---|---|
+| **Search jobs** | Narrow screen | Opens the search. See section 5.17. |
+| **Style** | Narrow screen | Sets the planning style. |
+| **Unlock all jobs** | The plan has routes | Removes every lock of the plan. |
+| **Redraw roads** | The plan shows **Estimated times** | Gets the road lines again. Keeps every route as it is. |
 | **Day strip** | Always | Shows or hides the day strip. |
 | **Timeline** | Always | Shows or hides the timeline. |
 | **Keyboard shortcuts** | Always | Shows the shortcuts. |
 
 ### 5.14 Compare Plans
 
-1. Click **...** > **Compare plans (try every style)**.
+1. Click **More actions** > **Compare plans**.
 2. Wait. RouteWise plans the day in Balanced, Least driving, Important jobs first and Fair workload, at the same time.
 3. Read the cards. Each card shows **Jobs planned**, **Not planned**, **Driving**, **Overtime** and **Busiest vs. least busy**, with the change against the current plan.
 4. Click **Use this plan** on the card that you want.
@@ -209,7 +220,7 @@ Nothing changes until you click **Use this plan**. Styles that give the same rou
 Use this when one day has more work than it can hold.
 
 1. Open the first day of the period.
-2. Click **...** > **Plan the next 3 days together** or **Plan the next 7 days together**.
+2. Click **More actions** > **Plan the next 3 days together** or **Plan the next 7 days together**.
 3. Wait for the message "Planned (n) days together".
 4. Open each day and check it.
 5. Publish each day when it is ready.
@@ -235,8 +246,10 @@ Only the user who started the run sees its progress.
 
 ### 5.17 Search a Job
 
-1. Type a job number or a customer name in **Search jobs or customers**.
+1. Type a job number or a customer name in **Search jobs or customers**. On a narrow screen, click **More actions** > **Search jobs**.
 2. Press Enter. The job card of the first match opens.
+
+To see all jobs of the day as a list, open **Service jobs**. See [Jobs](routewise-jobs.md).
 
 ## 6. Troubleshooting
 
